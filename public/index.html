@@ -6,10 +6,10 @@
 			name="viewport"
 			content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
 		/>
-		<title>Ultraviolet | Sophisticated Web Proxy</title>
+		<title>Orbit | Sophisticated Web Proxy</title>
 		<meta
 			name="description"
-			content="Ultraviolet is a highly sophisticated proxy used for evading internet censorship or accessing websites in a controlled sandbox using the power of service-workers. Unblock sites today!"
+			content="Orbit is a highly sophisticated proxy used for evading internet censorship or accessing websites in a controlled sandbox using the power of service-workers. Unblock sites today!"
 		/>
 		<meta
 			name="keywords"
@@ -21,9 +21,15 @@
 			content="#434c5e"
 		/>
 		<meta name="googlebot" content="index, follow, snippet" />
-		<link rel="shortcut icon" content="favicon.ico" />
+		<link id="orbit-favicon" rel="icon" href="favicon.ico" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Bitter:wght@400;600&family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;700&family=Dancing+Script:wght@500;700&family=Fira+Code:wght@400;500&family=Fraunces:wght@400;600&family=Inconsolata:wght@400;600&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&family=Lexend:wght@400;500;600&family=Lora:wght@400;600&family=Manrope:wght@400;500;600&family=Newsreader:wght@400;600&family=Nunito:wght@400;600&family=Outfit:wght@400;500;600&family=Pacifico&family=Patrick+Hand&family=Playfair+Display:wght@400;600&family=Red+Hat+Mono:wght@400;500&family=Roboto+Mono:wght@400;500&family=Rubik:wght@400;500;600&family=Sora:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+		/>
 		<link rel="stylesheet" href="index.css" />
-		
+		<link rel="stylesheet" href="style.css" />
 
 		<script src="baremux/index.js"></script>
 		<script src="uv/uv.bundle.js"></script>
@@ -36,7 +42,7 @@
 				"mainEntity": [
 					{
 						"@type": "Question",
-						"name": "What is Ultraviolet (Web Proxy)?",
+						"name": "What is Orbit (Web Proxy)?",
 						"acceptedAnswer": {
 							"@type": "Answer",
 							"text": "Highly sophisticated proxy used for evading internet censorship or accessing websites in a controlled sandbox using the power of service-workers and more!"
@@ -44,15 +50,15 @@
 					},
 					{
 						"@type": "Question",
-						"name": "How do I unblock sites using Ultraviolet?",
+						"name": "How do I unblock sites using Orbit?",
 						"acceptedAnswer": {
 							"@type": "Answer",
-							"text": "Simply head to an official site featuring Ultraviolet such as Holy Unblocker or Incognito! You can also self-host Ultraviolet on your own web server for maximum privacy."
+							"text": "Simply head to an official site featuring Orbit such as Holy Unblocker or Incognito! You can also self-host Orbit on your own web server for maximum privacy."
 						}
 					},
 					{
 						"@type": "Question",
-						"name": "What if Ultraviolet is blocked or not working?",
+						"name": "What if Orbit is blocked or not working?",
 						"acceptedAnswer": {
 							"@type": "Answer",
 							"text": "Join the Titanium Network Discord at discord.gg/unblock!"
@@ -64,61 +70,1352 @@
 	</head>
 
 	<body>
-		<div
-			title="Ultraviolet Logo"
-			class="flex-center logo-wrapper header-center"
-		>
-			<img class="logo" src="uv.png" alt="Ultraviolet" />
-			<h1>Ultraviolet | TN</h1>
-		</div>
-		<div class="flex-center desc left-margin">
-			<p>
-				Ultraviolet is highly sophisticated proxy used for evading internet
-				censorship.
-			</p>
+		<canvas id="starfield" aria-hidden="true"></canvas>
+
+		<header id="browser-chrome">
+			<div class="tab-bar" role="tablist" aria-label="Browser tabs">
+				<div class="tabs-left">
+					<div id="tabs-strip" class="tabs-strip"></div>
+					<button
+						type="button"
+						id="new-tab-btn"
+						class="chrome-icon-btn new-tab-btn"
+						title="New Tab"
+						aria-label="New Tab"
+					>
+						+
+					</button>
+				</div>
+				<button
+					type="button"
+					id="settings-btn"
+					class="chrome-icon-btn settings-btn"
+					title="Settings"
+					aria-label="Settings"
+					aria-expanded="false"
+				>
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<circle cx="12" cy="12" r="3" />
+						<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+					</svg>
+				</button>
+			</div>
+
+			<div class="nav-bar">
+				<div class="nav-controls">
+					<button
+						type="button"
+						id="nav-back"
+						class="chrome-icon-btn nav-btn"
+						title="Back"
+						aria-label="Back"
+						disabled
+					>
+						←
+					</button>
+					<button
+						type="button"
+						id="nav-forward"
+						class="chrome-icon-btn nav-btn"
+						title="Forward"
+						aria-label="Forward"
+						disabled
+					>
+						→
+					</button>
+					<button
+						type="button"
+						id="nav-reload"
+						class="chrome-icon-btn nav-btn"
+						title="Reload"
+						aria-label="Reload"
+					>
+						↻
+					</button>
+					<button
+						type="button"
+						id="nav-home"
+						class="chrome-icon-btn nav-btn"
+						title="Home"
+						aria-label="Home"
+					>
+						⌂
+					</button>
+				</div>
+				<form id="top-address-form">
+					<input
+						id="top-address-input"
+						type="text"
+						placeholder="Search or enter URL"
+						autocomplete="off"
+						spellcheck="false"
+					/>
+				</form>
+			</div>
+		</header>
+
+		<div id="viewport-area">
+			<div id="home-screen">
+				<main class="orbit-shell">
+					<div
+						title="Orbit Logo"
+						class="flex-center logo-wrapper header-center"
+					>
+						<img class="logo" src="uv.png" alt="Orbit" />
+						<h1>Orbit | TN</h1>
+					</div>
+					<div class="flex-center desc left-margin">
+						<p>
+							Orbit is highly sophisticated proxy used for evading internet
+							censorship.
+						</p>
+					</div>
+
+					<form id="uv-form" class="flex-center">
+						<input
+							id="uv-search-engine"
+							value="https://duckduckgo.com/?q=%s"
+							type="hidden"
+						/>
+						<input id="uv-address" type="text" placeholder="Search the web freely" />
+					</form>
+					<div id="quick-links" class="quick-links" aria-label="Quick launch">
+						<button type="button" class="quick-pill" data-url="https://inv.nadeko.net">
+							<svg viewBox="0 0 24 24" aria-hidden="true">
+								<rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+								<path d="M10 9.5l5 2.5-5 2.5V9.5z" fill="currentColor" />
+							</svg>
+							<span>YouTube</span>
+						</button>
+						<button type="button" class="quick-pill" data-url="https://tiktok.com">
+							<svg viewBox="0 0 24 24" aria-hidden="true">
+								<path d="M15.5 3v10.2a3.7 3.7 0 1 1-2.8-3.6V7.2a6.2 6.2 0 1 0 5.1 6.1V8.4a6.4 6.4 0 0 0 3.7 1.2V7.2a4 4 0 0 1-3.7-4.2h-2.3z" fill="currentColor" />
+							</svg>
+							<span>TikTok</span>
+						</button>
+						<button type="button" class="quick-pill" data-url="https://spotify.com">
+							<svg viewBox="0 0 24 24" aria-hidden="true">
+								<circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.7" />
+								<path d="M7.8 9.6c3-.8 6.4-.5 9.1.9M8.5 12.6c2.4-.6 5.2-.3 7.3.8M9.3 15.4c1.8-.4 3.8-.2 5.4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+							</svg>
+							<span>Spotify</span>
+						</button>
+						<button type="button" class="quick-pill" data-url="https://discord.com">
+							<svg viewBox="0 0 24 24" aria-hidden="true">
+								<path d="M19.2 6.1A15.6 15.6 0 0 0 15.3 4.9l-.5 1a14.4 14.4 0 0 0-5.6 0l-.5-1a15.6 15.6 0 0 0-3.9 1.2C2.3 9.8 1.6 13.4 2 16.9a15.8 15.8 0 0 0 4.8 2.4l1-1.6a10 10 0 0 1-1.6-.8l.4-.3a11.3 11.3 0 0 0 10.8 0l.4.3c-.5.3-1.1.6-1.6.8l1 1.6a15.8 15.8 0 0 0 4.8-2.4c.5-4.1-.8-7.7-2.8-10.8zM9.2 14.7c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8zm5.6 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8z" fill="currentColor" />
+							</svg>
+							<span>Discord</span>
+						</button>
+					</div>
+					<div class="desc left-margin error-box">
+						<p id="uv-error"></p>
+						<pre id="uv-error-code"></pre>
+					</div>
+				</main>
+				<footer>
+					<div>
+						<a
+							title="The TitaniumNetwork GitHub organization"
+							href="https://github.com/titaniumnetwork-dev"
+							>TitaniumNetwork</a
+						>
+						<a title="The TitaniumNetwork Discord" href="https://discord.gg/unblock"
+							>Discord</a
+						>
+						<a
+							title="The TompHTTP GitHub organization"
+							href="https://github.com/tomphttp"
+							>TompHTTP</a
+						>
+						<a
+							title="The official deployment repository for Orbit"
+							href="https://github.com/titaniumnetwork-dev/Ultraviolet-App"
+							>GitHub</a
+						>
+						<a title="License information" href="credits.html">Credits</a>
+					</div>
+					<div>
+						<span>Orbit &copy; TN 2023</span>
+					</div>
+				</footer>
+			</div>
+
+			<div id="tab-frames"></div>
 		</div>
 
-		<form id="uv-form" class="flex-center">
-			<input
-				id="uv-search-engine"
-				value="https://www.google.com/search?q=%s"
-				type="hidden"
-			/>
-			<input id="uv-address" type="text" placeholder="Search the web freely" />
-		</form>
-		<div class="desc left-margin">
-			<p id="uv-error"></p>
-			<pre id="uv-error-code"></pre>
-		</div>
-		<footer>
-			<div>
-				<a
-					title="The TitaniumNetwork GitHub organization"
-					href="https://github.com/titaniumnetwork-dev"
-					>TitaniumNetwork</a
-				>
-				<a title="The TitaniumNetwork Discord" href="https://discord.gg/unblock"
-					>Discord</a
-				>
-				<a
-					title="The TompHTTP GitHub organization"
-					href="https://github.com/tomphttp"
-					>TompHTTP</a
-				>
-				<a
-					title="The official deployment repository for Ultraviolet"
-					href="https://github.com/titaniumnetwork-dev/Ultraviolet-App"
-					>GitHub</a
-				>
-				<a title="License information" href="credits.html">Credits</a>
+		<section
+			id="settings-overlay"
+			role="dialog"
+			aria-modal="true"
+			aria-labelledby="settings-title"
+			hidden
+		>
+			<div class="settings-topbar">
+				<div class="settings-topbar-inner">
+					<h1 id="settings-title">Settings</h1>
+					<button
+						type="button"
+						id="settings-close-btn"
+						class="settings-close-btn"
+					>
+						Close
+					</button>
+				</div>
 			</div>
-			<div>
-				<span>Ultraviolet &copy; TN 2023</span>
+
+			<div class="settings-container">
+				<!-- 1. Color Theme -->
+				<div class="settings-section" id="section-theme">
+					<div class="settings-meta">
+						<h2>Color theme</h2>
+						<p>Choose a site-wide color theme</p>
+					</div>
+					<div class="settings-control">
+						<div id="theme-grid" class="theme-grid"></div>
+						<div id="custom-color-row" class="custom-color-row">
+							<div class="custom-color-left">
+								<strong>Custom color</strong>
+								<span>Pick any accent color to generate a matching space palette</span>
+							</div>
+							<div class="custom-color-controls">
+								<span id="custom-color-hex" class="custom-color-hex">#60A5FA</span>
+								<input
+									type="color"
+									id="custom-theme-picker"
+									value="#60a5fa"
+									aria-label="Custom theme color"
+								/>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- 2. Typography -->
+				<div class="settings-section" id="section-typography">
+					<div class="settings-meta">
+						<h2>Typography</h2>
+						<p>Choose from 25 fonts. Each card shows a preview.</p>
+					</div>
+					<div class="settings-control" id="typography-groups"></div>
+				</div>
+
+				<!-- 3. Tab launcher -->
+				<div class="settings-section" id="section-launcher">
+					<div class="settings-meta">
+						<h2>Tab launcher</h2>
+						<p>Open Orbit in a new browser tab</p>
+					</div>
+					<div class="settings-control">
+						<div class="settings-card">
+							<button
+								type="button"
+								id="launch-blank-btn"
+								class="settings-primary-btn"
+							>
+								Launch in about:blank
+							</button>
+							<p id="launch-blank-note" class="settings-status-note"></p>
+						</div>
+					</div>
+				</div>
+
+				<!-- 4. Tab Cloaker -->
+				<div class="settings-section" id="section-cloaker">
+					<div class="settings-meta">
+						<h2>Tab Cloaker</h2>
+						<p>Change the title and icon of this browser tab</p>
+					</div>
+					<div class="settings-control">
+						<div id="cloak-grid" class="cloak-grid"></div>
+					</div>
+				</div>
+
+				<!-- 5. Panic Key -->
+				<div class="settings-section" id="section-panic">
+					<div class="settings-meta">
+						<h2>Panic Key</h2>
+						<p>Jump to another website in this tab. The shortcut pauses while you're typing.</p>
+					</div>
+					<div class="settings-control">
+						<div class="settings-card">
+							<div class="panic-grid">
+								<div class="panic-field">
+									<label for="panic-url-input">Destination link</label>
+									<input
+										type="url"
+										id="panic-url-input"
+										class="panic-input"
+										value="https://google.com"
+										placeholder="https://google.com"
+									/>
+								</div>
+								<div class="panic-field">
+									<label for="panic-key-btn">Shortcut key</label>
+									<button
+										type="button"
+										id="panic-key-btn"
+										class="panic-key-btn"
+									>
+										`
+									</button>
+								</div>
+							</div>
+							<div class="panic-footer">
+								<label class="panic-checkbox-label">
+									<input type="checkbox" id="panic-enabled-checkbox" checked />
+									<span>Enable shortcut</span>
+								</label>
+								<div class="panic-actions">
+									<button
+										type="button"
+										id="panic-reset-btn"
+										class="settings-secondary-btn"
+									>
+										Reset
+									</button>
+									<button
+										type="button"
+										id="panic-apply-btn"
+										class="settings-primary-btn"
+									>
+										Apply
+									</button>
+								</div>
+							</div>
+							<p id="panic-status-note" class="settings-status-note"></p>
+						</div>
+					</div>
+				</div>
+
+				<!-- 6. Clear data -->
+				<div class="settings-section" id="section-clear">
+					<div class="settings-meta">
+						<h2>Clear data</h2>
+						<p>Permanently delete your saved data and restore the default settings</p>
+					</div>
+					<div class="settings-control">
+						<div class="settings-card">
+							<button
+								type="button"
+								id="clear-data-btn"
+								class="settings-danger-btn"
+							>
+								Delete all data
+							</button>
+						</div>
+					</div>
+				</div>
 			</div>
-		</footer>
-		<iframe style="display: none" id="uv-frame"></iframe>
+		</section>
+
+		<script>
+			(() => {
+				const canvas = document.getElementById("starfield");
+				if (!canvas) return;
+				const ctx = canvas.getContext("2d");
+				if (!ctx) return;
+
+				const STAR_COUNT = 150;
+				const LAYERS = [
+					{ count: 60, radiusMin: 0.55, radiusMax: 0.85, speed: 5, alphaMin: 0.28, alphaMax: 0.48, parallax: 6 },
+					{ count: 55, radiusMin: 0.8, radiusMax: 1.15, speed: 11, alphaMin: 0.48, alphaMax: 0.72, parallax: 14 },
+					{ count: 35, radiusMin: 1.05, radiusMax: 1.5, speed: 19, alphaMin: 0.72, alphaMax: 0.95, parallax: 24 },
+				];
+				const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+				let bgTop = "#05060a";
+				let bgBottom = "#0b0e17";
+				let starPalette = ["255, 255, 255", "255, 255, 255", "204, 226, 255", "186, 214, 255"];
+				let shootTailRgb = "186, 214, 255";
+
+				let width = 0;
+				let height = 0;
+				let stars = [];
+				let shootingStar = null;
+				let nextShootAt = performance.now() + 3500 + Math.random() * 5000;
+				let targetMouseX = 0;
+				let targetMouseY = 0;
+				let mouseX = 0;
+				let mouseY = 0;
+				let lastTime = performance.now();
+
+				function rand(min, max) {
+					return min + Math.random() * (max - min);
+				}
+
+				function createStars() {
+					stars = [];
+					for (const layer of LAYERS) {
+						for (let i = 0; i < layer.count; i++) {
+							stars.push({
+								x: Math.random() * width,
+								y: Math.random() * height,
+								r: rand(layer.radiusMin, layer.radiusMax),
+								speed: layer.speed * rand(0.85, 1.15),
+								alpha: rand(layer.alphaMin, layer.alphaMax),
+								twinkleSpeed: rand(0.6, 1.8),
+								phase: Math.random() * Math.PI * 2,
+								parallax: layer.parallax,
+								paletteIndex: Math.floor(Math.random() * 4),
+							});
+						}
+					}
+					stars.length = STAR_COUNT;
+				}
+
+				function resize() {
+					const dpr = Math.min(window.devicePixelRatio || 1, 2);
+					width = window.innerWidth;
+					height = window.innerHeight;
+					canvas.width = Math.floor(width * dpr);
+					canvas.height = Math.floor(height * dpr);
+					ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+					if (stars.length === 0) {
+						createStars();
+					} else {
+						for (const star of stars) {
+							star.x = ((star.x % width) + width) % width;
+							star.y = ((star.y % height) + height) % height;
+						}
+					}
+				}
+
+				function spawnShootingStar() {
+					const angle = rand(0.35, 0.58);
+					const speed = rand(520, 740);
+					shootingStar = {
+						x: rand(width * 0.1, width * 0.8),
+						y: rand(height * 0.05, height * 0.45),
+						vx: Math.cos(angle) * speed,
+						vy: Math.sin(angle) * speed,
+						length: rand(70, 120),
+						age: 0,
+						duration: rand(0.65, 0.95),
+					};
+				}
+
+				function drawFrame(now) {
+					const dt = Math.min((now - lastTime) / 1000, 0.05);
+					lastTime = now;
+
+					if (!reducedMotion) {
+						mouseX += (targetMouseX - mouseX) * 0.045;
+						mouseY += (targetMouseY - mouseY) * 0.045;
+					}
+
+					const bg = ctx.createLinearGradient(0, 0, 0, height);
+					bg.addColorStop(0, bgTop);
+					bg.addColorStop(1, bgBottom);
+					ctx.fillStyle = bg;
+					ctx.fillRect(0, 0, width, height);
+
+					const pad = 28;
+					const wrapW = width + pad * 2;
+					const wrapH = height + pad * 2;
+
+					for (const s of stars) {
+						if (!reducedMotion) {
+							s.y -= s.speed * dt;
+							s.x -= s.speed * 0.18 * dt;
+							if (s.y < -pad) s.y += wrapH;
+							if (s.x < -pad) s.x += wrapW;
+						}
+						const px = (((s.x - mouseX * s.parallax + pad) % wrapW) + wrapW) % wrapW - pad;
+						const py = (((s.y - mouseY * s.parallax + pad) % wrapH) + wrapH) % wrapH - pad;
+						const twinkle = reducedMotion ? 1 : 0.82 + 0.18 * Math.sin(now * 0.001 * s.twinkleSpeed + s.phase);
+						const rgb = starPalette[s.paletteIndex % starPalette.length];
+						ctx.fillStyle = `rgba(${rgb}, ${(s.alpha * twinkle).toFixed(3)})`;
+						ctx.beginPath();
+						ctx.arc(px, py, s.r, 0, Math.PI * 2);
+						ctx.fill();
+					}
+
+					if (!reducedMotion) {
+						if (!shootingStar && now >= nextShootAt) {
+							spawnShootingStar();
+							nextShootAt = now + rand(5500, 11500);
+						}
+						if (shootingStar) {
+							shootingStar.age += dt;
+							const progress = shootingStar.age / shootingStar.duration;
+							if (progress >= 1) {
+								shootingStar = null;
+							} else {
+								shootingStar.x += shootingStar.vx * dt;
+								shootingStar.y += shootingStar.vy * dt;
+								const alpha = Math.sin(progress * Math.PI) * 0.65;
+								const mag = Math.hypot(shootingStar.vx, shootingStar.vy);
+								const tailX = shootingStar.x - (shootingStar.vx / mag) * shootingStar.length;
+								const tailY = shootingStar.y - (shootingStar.vy / mag) * shootingStar.length;
+								const grad = ctx.createLinearGradient(tailX, tailY, shootingStar.x, shootingStar.y);
+								grad.addColorStop(0, `rgba(${shootTailRgb}, 0)`);
+								grad.addColorStop(1, `rgba(255, 255, 255, ${alpha.toFixed(3)})`);
+								ctx.strokeStyle = grad;
+								ctx.lineWidth = 1.15;
+								ctx.beginPath();
+								ctx.moveTo(tailX, tailY);
+								ctx.lineTo(shootingStar.x, shootingStar.y);
+								ctx.stroke();
+							}
+						}
+						requestAnimationFrame(drawFrame);
+					}
+				}
+
+				window.__orbitStarfield = {
+					setPalette({ top, bottom, starRgb }) {
+						bgTop = top;
+						bgBottom = bottom;
+						shootTailRgb = starRgb;
+						starPalette = ["255, 255, 255", "255, 255, 255", starRgb, starRgb];
+					},
+				};
+
+				window.addEventListener("resize", resize);
+				window.addEventListener("pointermove", (e) => {
+					targetMouseX = e.clientX / Math.max(width, 1) - 0.5;
+					targetMouseY = e.clientY / Math.max(height, 1) - 0.5;
+				});
+				window.addEventListener("pointerleave", () => {
+					targetMouseX = 0;
+					targetMouseY = 0;
+				});
+
+				resize();
+				requestAnimationFrame(drawFrame);
+			})();
+		</script>
+
 		<script src="register-sw.js"></script>
 		<script src="search.js"></script>
-		<script src="index.js"></script>
+		<script>
+			(() => {
+				"use strict";
+
+				const STORAGE_KEYS = {
+					theme: "orbit.theme",
+					customColor: "orbit.customColor",
+					font: "orbit.font",
+					cloak: "orbit.cloak",
+					panicUrl: "orbit.panicUrl",
+					panicKey: "orbit.panicKey",
+					panicEnabled: "orbit.panicEnabled",
+				};
+
+				const THEMES = [
+					{ id: "red", name: "Red", accent: "#f87171" },
+					{ id: "green", name: "Green", accent: "#4ade80" },
+					{ id: "black", name: "Black", accent: "#93c5fd", top: "#05060a", bottom: "#0b0e17" },
+					{ id: "blue", name: "Blue", accent: "#60a5fa" },
+					{ id: "white", name: "White", accent: "#f8fafc", top: "#0d1017", bottom: "#171c26" },
+					{ id: "grey", name: "Grey", accent: "#94a3b8" },
+					{ id: "purple", name: "Purple", accent: "#c084fc" },
+					{ id: "pink", name: "Pink", accent: "#f472b6" },
+					{ id: "orange", name: "Orange", accent: "#fb923c" },
+					{ id: "amber", name: "Amber", accent: "#fbbf24" },
+					{ id: "gold", name: "Gold", accent: "#eab308" },
+					{ id: "lime", name: "Lime", accent: "#a3e635" },
+					{ id: "mint", name: "Mint", accent: "#34d399" },
+					{ id: "emerald", name: "Emerald", accent: "#10b981" },
+					{ id: "teal", name: "Teal", accent: "#2dd4bf" },
+					{ id: "cyan", name: "Cyan", accent: "#22d3ee" },
+					{ id: "sky", name: "Sky", accent: "#38bdf8" },
+					{ id: "indigo", name: "Indigo", accent: "#818cf8" },
+					{ id: "lavender", name: "Lavender", accent: "#a78bfa" },
+					{ id: "plum", name: "Plum", accent: "#d946ef" },
+					{ id: "rose", name: "Rose", accent: "#fb7185" },
+					{ id: "coral", name: "Coral", accent: "#ff7f6b" },
+					{ id: "copper", name: "Copper", accent: "#d97757" },
+					{ id: "sand", name: "Sand", accent: "#e5c185" },
+				];
+
+				const FONT_GROUPS = [
+					{
+						category: "Originals",
+						fonts: [
+							{ id: "dm-sans", label: "Modern", family: "'DM Sans', sans-serif" },
+							{ id: "lora", label: "Classic", family: "'Lora', serif" },
+							{ id: "nunito", label: "Rounded", family: "'Nunito', sans-serif" },
+							{ id: "space-mono", label: "Monospace", family: "'Space Mono', monospace" },
+							{ id: "kalam", label: "Handwritten", family: "'Kalam', cursive" },
+						],
+					},
+					{
+						category: "Sans Serif",
+						fonts: [
+							{ id: "lexend", label: "Lexend", family: "'Lexend', sans-serif" },
+							{ id: "manrope", label: "Manrope", family: "'Manrope', sans-serif" },
+							{ id: "outfit", label: "Outfit", family: "'Outfit', sans-serif" },
+							{ id: "rubik", label: "Rubik", family: "'Rubik', sans-serif" },
+							{ id: "sora", label: "Sora", family: "'Sora', sans-serif" },
+						],
+					},
+					{
+						category: "Serif",
+						fonts: [
+							{ id: "bitter", label: "Bitter", family: "'Bitter', serif" },
+							{ id: "cormorant-garamond", label: "Cormorant Garamond", family: "'Cormorant Garamond', serif" },
+							{ id: "fraunces", label: "Fraunces", family: "'Fraunces', serif" },
+							{ id: "newsreader", label: "Newsreader", family: "'Newsreader', serif" },
+							{ id: "playfair-display", label: "Playfair Display", family: "'Playfair Display', serif" },
+						],
+					},
+					{
+						category: "Monospace",
+						fonts: [
+							{ id: "fira-code", label: "Fira Code", family: "'Fira Code', monospace" },
+							{ id: "inconsolata", label: "Inconsolata", family: "'Inconsolata', monospace" },
+							{ id: "jetbrains-mono", label: "JetBrains Mono", family: "'JetBrains Mono', monospace" },
+							{ id: "red-hat-mono", label: "Red Hat Mono", family: "'Red Hat Mono', monospace" },
+							{ id: "roboto-mono", label: "Roboto Mono", family: "'Roboto Mono', monospace" },
+						],
+					},
+					{
+						category: "Handwritten",
+						fonts: [
+							{ id: "architects-daughter", label: "Architects Daughter", family: "'Architects Daughter', cursive" },
+							{ id: "caveat", label: "Caveat", family: "'Caveat', cursive" },
+							{ id: "dancing-script", label: "Dancing Script", family: "'Dancing Script', cursive" },
+							{ id: "pacifico", label: "Pacifico", family: "'Pacifico', cursive" },
+							{ id: "patrick-hand", label: "Patrick Hand", family: "'Patrick Hand', cursive" },
+						],
+					},
+				];
+
+				function svgIcon(svgMarkup) {
+					return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
+				}
+
+				const CLOAK_PRESETS = [
+					{
+						id: "orbit",
+						name: "Orbit",
+						title: "Orbit | Sophisticated Web Proxy",
+						icon: "favicon.ico",
+						previewIcon: "uv.png",
+					},
+					{
+						id: "google",
+						name: "Google",
+						title: "Google",
+						icon: svgIcon(
+							'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#ffffff"/><path d="M19.8 12.2c0-.6-.1-1.2-.2-1.7H12v3.3h4.4c-.2 1-.8 1.9-1.7 2.4v2h2.7c1.6-1.5 2.4-3.6 2.4-6z" fill="#4285F4"/><path d="M12 20c2.2 0 4-.7 5.4-2l-2.7-2c-.7.5-1.6.8-2.7.8-2.1 0-3.8-1.4-4.5-3.3H4.7v2.1C6.1 18.3 8.8 20 12 20z" fill="#34A853"/><path d="M7.5 13.5c-.2-.5-.3-1-.3-1.5s.1-1 .3-1.5V8.4H4.7C4.1 9.5 3.8 10.7 3.8 12s.3 2.5.9 3.6l2.8-2.1z" fill="#FBBC05"/><path d="M12 7.2c1.2 0 2.3.4 3.1 1.2l2.3-2.3C16 4.8 14.2 4 12 4 8.8 4 6.1 5.7 4.7 8.4l2.8 2.1C8.2 8.6 9.9 7.2 12 7.2z" fill="#EA4335"/></svg>'
+						),
+					},
+					{
+						id: "classroom",
+						name: "Google Classroom",
+						title: "Home",
+						icon: svgIcon(
+							'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2.5" fill="#1E8E3E"/><rect x="4" y="5" width="16" height="14" rx="1" fill="#0F9D58"/><circle cx="12" cy="10" r="2.2" fill="#ffffff"/><path d="M8 15.8c0-1.9 1.8-3 4-3s4 1.1 4 3" fill="#ffffff"/><rect x="13" y="17.2" width="5" height="1.5" rx="0.5" fill="#F4B400"/></svg>'
+						),
+					},
+					{
+						id: "clever",
+						name: "Clever",
+						title: "Clever | Portal",
+						icon: svgIcon(
+							'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4.5" fill="#2563EB"/><path d="M15.6 15.2A4.8 4.8 0 1 1 15.6 8.8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></svg>'
+						),
+					},
+				];
+
+				function hexToRgb(hex) {
+					const clean = hex.replace("#", "").trim();
+					const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
+					const num = parseInt(full, 16);
+					if (Number.isNaN(num)) return { r: 147, g: 197, b: 253 };
+					return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+				}
+
+				function mixHex(hex, baseRgb, weight) {
+					const c = hexToRgb(hex);
+					const r = Math.round(baseRgb.r * (1 - weight) + c.r * weight);
+					const g = Math.round(baseRgb.g * (1 - weight) + c.g * weight);
+					const b = Math.round(baseRgb.b * (1 - weight) + c.b * weight);
+					return `rgb(${r}, ${g}, ${b})`;
+				}
+
+				function buildPaletteFromAccent(accentHex, customTop, customBottom) {
+					const rgb = hexToRgb(accentHex);
+					const top = customTop || mixHex(accentHex, { r: 5, g: 6, b: 10 }, 0.045);
+					const bottom = customBottom || mixHex(accentHex, { r: 9, g: 12, b: 20 }, 0.09);
+					const chrome = mixHex(accentHex, { r: 7, g: 9, b: 15 }, 0.07);
+					const nav = mixHex(accentHex, { r: 14, g: 18, b: 29 }, 0.09);
+					const starRgb = `${Math.round(255 * 0.45 + rgb.r * 0.55)}, ${Math.round(255 * 0.45 + rgb.g * 0.55)}, ${Math.round(255 * 0.45 + rgb.b * 0.55)}`;
+					return {
+						accent: accentHex,
+						accentBorder: `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.52)`,
+						accentGlow: `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.22)`,
+						borderSubtle: `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.18)`,
+						top,
+						bottom,
+						chromeBg: chrome.replace("rgb(", "rgba(").replace(")", ", 0.9)"),
+						navBg: nav.replace("rgb(", "rgba(").replace(")", ", 0.96)"),
+						starRgb,
+					};
+				}
+
+				// Elements
+				const form = document.getElementById("uv-form");
+				const address = document.getElementById("uv-address");
+				const searchEngine = document.getElementById("uv-search-engine");
+				const error = document.getElementById("uv-error");
+				const errorCode = document.getElementById("uv-error-code");
+				const faviconEl = document.getElementById("orbit-favicon");
+
+				const tabsStrip = document.getElementById("tabs-strip");
+				const newTabBtn = document.getElementById("new-tab-btn");
+				const navBackBtn = document.getElementById("nav-back");
+				const navForwardBtn = document.getElementById("nav-forward");
+				const navReloadBtn = document.getElementById("nav-reload");
+				const navHomeBtn = document.getElementById("nav-home");
+				const topAddressForm = document.getElementById("top-address-form");
+				const topAddressInput = document.getElementById("top-address-input");
+				const homeScreen = document.getElementById("home-screen");
+				const tabFrames = document.getElementById("tab-frames");
+
+				const settingsBtn = document.getElementById("settings-btn");
+				const settingsOverlay = document.getElementById("settings-overlay");
+				const settingsCloseBtn = document.getElementById("settings-close-btn");
+				const themeGrid = document.getElementById("theme-grid");
+				const customColorRow = document.getElementById("custom-color-row");
+				const customColorHex = document.getElementById("custom-color-hex");
+				const customThemePicker = document.getElementById("custom-theme-picker");
+				const typographyGroups = document.getElementById("typography-groups");
+				const launchBlankBtn = document.getElementById("launch-blank-btn");
+				const launchBlankNote = document.getElementById("launch-blank-note");
+				const cloakGrid = document.getElementById("cloak-grid");
+				const panicUrlInput = document.getElementById("panic-url-input");
+				const panicKeyBtn = document.getElementById("panic-key-btn");
+				const panicEnabledCheckbox = document.getElementById("panic-enabled-checkbox");
+				const panicResetBtn = document.getElementById("panic-reset-btn");
+				const panicApplyBtn = document.getElementById("panic-apply-btn");
+				const panicStatusNote = document.getElementById("panic-status-note");
+				const clearDataBtn = document.getElementById("clear-data-btn");
+
+				// Persisted state
+				let currentThemeId = localStorage.getItem(STORAGE_KEYS.theme) || "black";
+				let currentCustomColor = localStorage.getItem(STORAGE_KEYS.customColor) || "#60a5fa";
+				let currentFontId = localStorage.getItem(STORAGE_KEYS.font) || "dm-sans";
+				let currentCloakId = localStorage.getItem(STORAGE_KEYS.cloak) || "orbit";
+				let panicUrl = localStorage.getItem(STORAGE_KEYS.panicUrl) || "https://google.com";
+				let panicKey = localStorage.getItem(STORAGE_KEYS.panicKey) || "`";
+				let panicEnabled = localStorage.getItem(STORAGE_KEYS.panicEnabled) !== "false";
+				let recordingPanicKey = false;
+
+				function applyTheme(themeId, customHex) {
+					currentThemeId = themeId;
+					localStorage.setItem(STORAGE_KEYS.theme, themeId);
+
+					let palette;
+					if (themeId === "custom") {
+						currentCustomColor = customHex || currentCustomColor;
+						localStorage.setItem(STORAGE_KEYS.customColor, currentCustomColor);
+						palette = buildPaletteFromAccent(currentCustomColor);
+					} else {
+						const themeObj = THEMES.find((t) => t.id === themeId) || THEMES[2];
+						palette = buildPaletteFromAccent(themeObj.accent, themeObj.top, themeObj.bottom);
+					}
+
+					const root = document.documentElement.style;
+					root.setProperty("--bg-top", palette.top);
+					root.setProperty("--bg-bottom", palette.bottom);
+					root.setProperty("--chrome-bg", palette.chromeBg);
+					root.setProperty("--nav-bg", palette.navBg);
+					root.setProperty("--border-subtle", palette.borderSubtle);
+					root.setProperty("--accent", palette.accent);
+					root.setProperty("--accent-border", palette.accentBorder);
+					root.setProperty("--accent-glow", palette.accentGlow);
+
+					window.__orbitStarfield?.setPalette({
+						top: palette.top,
+						bottom: palette.bottom,
+						starRgb: palette.starRgb,
+					});
+
+					for (const card of themeGrid.querySelectorAll(".theme-card")) {
+						card.classList.toggle("active", card.dataset.themeId === themeId);
+					}
+					customColorRow.classList.toggle("active", themeId === "custom");
+					customThemePicker.value = currentCustomColor;
+					customColorHex.textContent = currentCustomColor.toUpperCase();
+				}
+
+				function applyFont(fontId) {
+					const allFonts = FONT_GROUPS.flatMap((g) => g.fonts);
+					const fontObj = allFonts.find((f) => f.id === fontId) || allFonts[0];
+					currentFontId = fontObj.id;
+					localStorage.setItem(STORAGE_KEYS.font, currentFontId);
+					document.documentElement.style.setProperty("--orbit-font", fontObj.family);
+					for (const card of typographyGroups.querySelectorAll(".font-card")) {
+						card.classList.toggle("active", card.dataset.fontId === currentFontId);
+					}
+				}
+
+				function applyCloak(cloakId) {
+					const preset = CLOAK_PRESETS.find((p) => p.id === cloakId) || CLOAK_PRESETS[0];
+					currentCloakId = preset.id;
+					localStorage.setItem(STORAGE_KEYS.cloak, currentCloakId);
+					if (faviconEl) {
+						faviconEl.href = preset.icon;
+					}
+					for (const card of cloakGrid.querySelectorAll(".cloak-card")) {
+						card.classList.toggle("active", card.dataset.cloakId === currentCloakId);
+					}
+					syncDocumentTitle();
+				}
+
+				function syncPanicUI() {
+					panicUrlInput.value = panicUrl;
+					panicKeyBtn.textContent = panicKey === " " ? "Space" : panicKey;
+					panicEnabledCheckbox.checked = panicEnabled;
+				}
+
+				function renderThemeGrid() {
+					themeGrid.textContent = "";
+					for (const theme of THEMES) {
+						const pal = buildPaletteFromAccent(theme.accent, theme.top, theme.bottom);
+						const card = document.createElement("button");
+						card.type = "button";
+						card.className = "theme-card";
+						card.dataset.themeId = theme.id;
+
+						const preview = document.createElement("div");
+						preview.className = "theme-preview";
+						preview.style.background = `linear-gradient(180deg, ${pal.top}, ${pal.bottom})`;
+
+						const bar = document.createElement("div");
+						bar.className = "theme-preview-bar";
+						bar.style.background = pal.navBg;
+						const barDot = document.createElement("span");
+						barDot.style.cssText = `width:5px;height:5px;border-radius:50%;background:${theme.accent};`;
+						bar.appendChild(barDot);
+
+						const dots = document.createElement("div");
+						dots.className = "theme-preview-dots";
+						const swatchDot = document.createElement("span");
+						swatchDot.className = "theme-swatch-dot";
+						swatchDot.style.background = theme.accent;
+						const swatchPill = document.createElement("span");
+						swatchPill.className = "theme-swatch-pill";
+						swatchPill.style.background = pal.borderSubtle;
+						swatchPill.style.border = `1px solid ${pal.accentBorder}`;
+						dots.append(swatchDot, swatchPill);
+
+						preview.append(bar, dots);
+
+						const footer = document.createElement("div");
+						footer.className = "theme-card-footer";
+						const label = document.createElement("span");
+						label.textContent = theme.name;
+						const check = document.createElement("span");
+						check.className = "card-check";
+						check.setAttribute("aria-hidden", "true");
+						check.textContent = "✓";
+						footer.append(label, check);
+
+						card.append(preview, footer);
+						card.addEventListener("click", () => applyTheme(theme.id));
+						themeGrid.appendChild(card);
+					}
+				}
+
+				function renderTypographyGrid() {
+					typographyGroups.textContent = "";
+					for (const group of FONT_GROUPS) {
+						const wrapper = document.createElement("div");
+						wrapper.className = "font-category";
+
+						const heading = document.createElement("h3");
+						heading.className = "font-category-title";
+						heading.textContent = group.category;
+						wrapper.appendChild(heading);
+
+						const grid = document.createElement("div");
+						grid.className = "font-grid";
+						for (const font of group.fonts) {
+							const card = document.createElement("button");
+							card.type = "button";
+							card.className = "font-card";
+							card.dataset.fontId = font.id;
+
+							const sample = document.createElement("div");
+							sample.className = "font-sample";
+							sample.style.fontFamily = font.family;
+							sample.textContent = "Aa 123";
+
+							const footer = document.createElement("div");
+							footer.className = "font-card-footer";
+							const name = document.createElement("span");
+							name.className = "font-name";
+							name.textContent = font.label;
+							const check = document.createElement("span");
+							check.className = "card-check";
+							check.setAttribute("aria-hidden", "true");
+							check.textContent = "✓";
+							footer.append(name, check);
+
+							card.append(sample, footer);
+							card.addEventListener("click", () => applyFont(font.id));
+							grid.appendChild(card);
+						}
+						wrapper.appendChild(grid);
+						typographyGroups.appendChild(wrapper);
+					}
+				}
+
+				function renderCloakGrid() {
+					cloakGrid.textContent = "";
+					for (const preset of CLOAK_PRESETS) {
+						const card = document.createElement("button");
+						card.type = "button";
+						card.className = "cloak-card";
+						card.dataset.cloakId = preset.id;
+
+						const top = document.createElement("div");
+						top.className = "cloak-card-top";
+						const img = document.createElement("img");
+						img.className = "cloak-icon";
+						img.src = preset.previewIcon || preset.icon;
+						img.alt = "";
+						const check = document.createElement("span");
+						check.className = "card-check";
+						check.setAttribute("aria-hidden", "true");
+						check.textContent = "✓";
+						top.append(img, check);
+
+						const name = document.createElement("div");
+						name.className = "cloak-card-name";
+						name.textContent = preset.name;
+
+						const title = document.createElement("div");
+						title.className = "cloak-card-title";
+						title.textContent = preset.title;
+
+						card.append(top, name, title);
+						card.addEventListener("click", () => applyCloak(preset.id));
+						cloakGrid.appendChild(card);
+					}
+				}
+
+				// Multi-tab Ultraviolet browser controller
+				const connection = new BareMux.BareMuxConnection("/baremux/worker.js");
+				let nextTabId = 1;
+				let tabs = [];
+				let activeTabId = null;
+
+				function getActiveTab() {
+					return tabs.find((tab) => tab.id === activeTabId) || null;
+				}
+
+				function getTitleFromUrl(url) {
+					if (!url) return "New Tab";
+					try {
+						return new URL(url).hostname.replace(/^www\./, "") || url;
+					} catch {
+						return url;
+					}
+				}
+
+				function syncDocumentTitle() {
+					if (currentCloakId !== "orbit") {
+						const preset = CLOAK_PRESETS.find((p) => p.id === currentCloakId);
+						if (preset) {
+							document.title = preset.title;
+							return;
+						}
+					}
+					const activeTab = getActiveTab();
+					document.title = activeTab && activeTab.url
+						? `${activeTab.title} | Orbit`
+						: "Orbit | Sophisticated Web Proxy";
+				}
+
+				async function ensureProxyReady() {
+					try {
+						await registerSW();
+					} catch (err) {
+						error.textContent = "Failed to register service worker.";
+						errorCode.textContent = err.toString();
+						throw err;
+					}
+					const wispUrl =
+						(location.protocol === "https:" ? "wss" : "ws") +
+						"://" +
+						location.host +
+						"/wisp/";
+					if ((await connection.getTransport()) !== "/epoxy/index.mjs") {
+						await connection.setTransport("/epoxy/index.mjs", [
+							{ wisp: wispUrl },
+						]);
+					}
+				}
+
+				function syncChrome() {
+					const activeTab = getActiveTab();
+					tabsStrip.textContent = "";
+
+					for (const tab of tabs) {
+						const tabEl = document.createElement("div");
+						tabEl.className = "browser-tab" + (tab.id === activeTabId ? " active" : "");
+						tabEl.setAttribute("role", "tab");
+						tabEl.setAttribute("aria-selected", String(tab.id === activeTabId));
+						tabEl.title = tab.title;
+
+						const dot = document.createElement("span");
+						dot.className = "tab-dot";
+						dot.setAttribute("aria-hidden", "true");
+
+						const titleSpan = document.createElement("span");
+						titleSpan.className = "tab-title";
+						titleSpan.textContent = tab.title;
+
+						const closeBtn = document.createElement("button");
+						closeBtn.type = "button";
+						closeBtn.className = "tab-close";
+						closeBtn.title = "Close tab";
+						closeBtn.setAttribute("aria-label", `Close ${tab.title}`);
+						closeBtn.textContent = "×";
+						closeBtn.addEventListener("click", (e) => {
+							e.stopPropagation();
+							closeTab(tab.id);
+						});
+
+						tabEl.append(dot, titleSpan, closeBtn);
+						tabEl.addEventListener("click", () => switchTab(tab.id));
+						tabsStrip.appendChild(tabEl);
+
+						if (tab.frame) {
+							tab.frame.classList.toggle("active", tab.id === activeTabId && Boolean(tab.url));
+						}
+					}
+
+					const isHome = !activeTab || !activeTab.url;
+					homeScreen.hidden = !isHome;
+					tabFrames.classList.toggle("active", !isHome);
+
+					if (activeTab) {
+						if (document.activeElement !== topAddressInput) {
+							topAddressInput.value = activeTab.url || "";
+						}
+						navBackBtn.disabled = activeTab.historyIndex <= 0;
+						navForwardBtn.disabled = activeTab.historyIndex >= activeTab.history.length - 1;
+					}
+					syncDocumentTitle();
+				}
+
+				function createTab(activate = true) {
+					const tab = {
+						id: nextTabId++,
+						title: "New Tab",
+						url: "",
+						history: [""],
+						historyIndex: 0,
+						frame: null,
+					};
+					tabs.push(tab);
+					if (activate) {
+						activeTabId = tab.id;
+					}
+					syncChrome();
+					return tab;
+				}
+
+				function switchTab(id) {
+					if (!tabs.some((tab) => tab.id === id)) return;
+					activeTabId = id;
+					syncChrome();
+				}
+
+				function closeTab(id) {
+					const index = tabs.findIndex((tab) => tab.id === id);
+					if (index === -1) return;
+					const [removed] = tabs.splice(index, 1);
+					if (removed.frame) {
+						removed.frame.remove();
+					}
+					if (tabs.length === 0) {
+						createTab(true);
+						return;
+					}
+					if (activeTabId === id) {
+						const next = tabs[Math.min(index, tabs.length - 1)];
+						activeTabId = next.id;
+					}
+					syncChrome();
+				}
+
+				function ensureTabFrame(tab) {
+					if (tab.frame) return tab.frame;
+					const frame = document.createElement("iframe");
+					frame.className = "tab-frame";
+					frame.dataset.tabId = String(tab.id);
+					frame.addEventListener("load", () => {
+						if (!tab.url) return;
+						try {
+							const win = frame.contentWindow;
+							const docTitle = frame.contentDocument?.title?.trim();
+							if (docTitle) {
+								tab.title = docTitle;
+							}
+							const pathname = win?.location?.pathname || "";
+							if (pathname.startsWith(__uv$config.prefix)) {
+								const encoded = pathname.slice(__uv$config.prefix.length);
+								const decoded = __uv$config.decodeUrl(encoded);
+								if (decoded && decoded !== tab.url) {
+									tab.url = decoded;
+									if (!docTitle) {
+										tab.title = getTitleFromUrl(decoded);
+									}
+									if (tab.history[tab.historyIndex] !== decoded) {
+										tab.history = tab.history.slice(0, tab.historyIndex + 1);
+										tab.history.push(decoded);
+										tab.historyIndex = tab.history.length - 1;
+									}
+								}
+							}
+						} catch {
+							// Keep fallback title and URL if cross-origin frame access is restricted
+						}
+						syncChrome();
+					});
+					tabFrames.appendChild(frame);
+					tab.frame = frame;
+					return frame;
+				}
+
+				async function loadUrlInTab(tab, rawInput, pushHistory = true) {
+					const trimmed = (rawInput || "").trim();
+					if (!trimmed) {
+						goHomeInTab(tab, pushHistory);
+						return;
+					}
+
+					const targetUrl = search(trimmed, searchEngine.value);
+					if (pushHistory) {
+						tab.history = tab.history.slice(0, tab.historyIndex + 1);
+						if (tab.history[tab.historyIndex] !== targetUrl) {
+							tab.history.push(targetUrl);
+							tab.historyIndex = tab.history.length - 1;
+						}
+					}
+
+					tab.url = targetUrl;
+					tab.title = getTitleFromUrl(targetUrl);
+					error.textContent = "";
+					errorCode.textContent = "";
+					syncChrome();
+
+					await ensureProxyReady();
+					const frame = ensureTabFrame(tab);
+					frame.src = __uv$config.prefix + __uv$config.encodeUrl(targetUrl);
+					syncChrome();
+				}
+
+				function goHomeInTab(tab, pushHistory = true) {
+					if (!tab) return;
+					if (pushHistory && tab.history[tab.historyIndex] !== "") {
+						tab.history = tab.history.slice(0, tab.historyIndex + 1);
+						tab.history.push("");
+						tab.historyIndex = tab.history.length - 1;
+					}
+					tab.url = "";
+					tab.title = "New Tab";
+					address.value = "";
+					topAddressInput.value = "";
+					syncChrome();
+				}
+
+				form.addEventListener("submit", async (event) => {
+					event.preventDefault();
+					const tab = getActiveTab() || createTab(true);
+					await loadUrlInTab(tab, address.value, true);
+				});
+
+				topAddressForm.addEventListener("submit", async (event) => {
+					event.preventDefault();
+					const tab = getActiveTab() || createTab(true);
+					topAddressInput.blur();
+					await loadUrlInTab(tab, topAddressInput.value, true);
+				});
+
+				for (const pill of document.querySelectorAll(".quick-pill[data-url]")) {
+					pill.addEventListener("click", () => {
+						address.value = pill.dataset.url || "";
+						form.requestSubmit();
+					});
+				}
+
+				newTabBtn.addEventListener("click", () => {
+					createTab(true);
+					address.value = "";
+					topAddressInput.value = "";
+					address.focus();
+				});
+
+				navBackBtn.addEventListener("click", async () => {
+					const tab = getActiveTab();
+					if (!tab || tab.historyIndex <= 0) return;
+					tab.historyIndex -= 1;
+					const entry = tab.history[tab.historyIndex];
+					if (!entry) {
+						goHomeInTab(tab, false);
+					} else {
+						await loadUrlInTab(tab, entry, false);
+					}
+				});
+
+				navForwardBtn.addEventListener("click", async () => {
+					const tab = getActiveTab();
+					if (!tab || tab.historyIndex >= tab.history.length - 1) return;
+					tab.historyIndex += 1;
+					const entry = tab.history[tab.historyIndex];
+					if (!entry) {
+						goHomeInTab(tab, false);
+					} else {
+						await loadUrlInTab(tab, entry, false);
+					}
+				});
+
+				navReloadBtn.addEventListener("click", async () => {
+					const tab = getActiveTab();
+					if (!tab) return;
+					if (!tab.url) {
+						syncChrome();
+						return;
+					}
+					await loadUrlInTab(tab, tab.url, false);
+				});
+
+				navHomeBtn.addEventListener("click", () => {
+					const tab = getActiveTab();
+					if (!tab) return;
+					goHomeInTab(tab, true);
+				});
+
+				// Settings overlay open/close
+				function setSettingsOpen(open) {
+					settingsOverlay.hidden = !open;
+					settingsBtn.setAttribute("aria-expanded", String(open));
+					if (open) {
+						settingsOverlay.scrollTop = 0;
+					} else {
+						recordingPanicKey = false;
+						panicKeyBtn.classList.remove("recording");
+						syncPanicUI();
+					}
+				}
+
+				settingsBtn.addEventListener("click", () => setSettingsOpen(true));
+				settingsCloseBtn.addEventListener("click", () => setSettingsOpen(false));
+
+				// Custom color picker
+				customThemePicker.addEventListener("input", (e) => {
+					applyTheme("custom", e.target.value);
+				});
+
+				// Tab launcher (about:blank)
+				launchBlankBtn.addEventListener("click", () => {
+					const win = window.open("about:blank", "_blank");
+					if (!win) {
+						launchBlankNote.textContent = "Popup blocked by browser. Allow popups for this site to launch in about:blank.";
+						return;
+					}
+					const doc = win.document;
+					doc.open();
+					doc.write(
+						'<!doctype html><html><head><title>about:blank</title><style>html,body,iframe{margin:0;padding:0;width:100%;height:100%;border:none;overflow:hidden;background:#05060a;}</style></head><body><iframe src="' +
+							location.href.replace(/"/g, "&quot;") +
+							'" allowfullscreen></iframe></body></html>'
+					);
+					doc.close();
+					launchBlankNote.textContent = "Launched Orbit inside an about:blank tab.";
+				});
+
+				// Panic Key controls & global listener
+				panicKeyBtn.addEventListener("click", () => {
+					recordingPanicKey = true;
+					panicKeyBtn.classList.add("recording");
+					panicKeyBtn.textContent = "Press a key...";
+				});
+
+				panicResetBtn.addEventListener("click", () => {
+					panicUrl = "https://google.com";
+					panicKey = "`";
+					panicEnabled = true;
+					recordingPanicKey = false;
+					panicKeyBtn.classList.remove("recording");
+					localStorage.setItem(STORAGE_KEYS.panicUrl, panicUrl);
+					localStorage.setItem(STORAGE_KEYS.panicKey, panicKey);
+					localStorage.setItem(STORAGE_KEYS.panicEnabled, "true");
+					syncPanicUI();
+					panicStatusNote.textContent = "Panic Key reset to defaults.";
+				});
+
+				panicApplyBtn.addEventListener("click", () => {
+					let rawUrl = panicUrlInput.value.trim() || "https://google.com";
+					if (!/^https?:\/\//i.test(rawUrl)) {
+						rawUrl = "https://" + rawUrl;
+					}
+					panicUrl = rawUrl;
+					panicEnabled = panicEnabledCheckbox.checked;
+					localStorage.setItem(STORAGE_KEYS.panicUrl, panicUrl);
+					localStorage.setItem(STORAGE_KEYS.panicKey, panicKey);
+					localStorage.setItem(STORAGE_KEYS.panicEnabled, String(panicEnabled));
+					syncPanicUI();
+					panicStatusNote.textContent = `Saved: pressing "${panicKey}" jumps to ${panicUrl}.`;
+				});
+
+				window.addEventListener("keydown", (e) => {
+					if (recordingPanicKey) {
+						if (["Shift", "Control", "Alt", "Meta"].includes(e.key)) return;
+						e.preventDefault();
+						panicKey = e.key;
+						recordingPanicKey = false;
+						panicKeyBtn.classList.remove("recording");
+						panicKeyBtn.textContent = panicKey === " " ? "Space" : panicKey;
+						return;
+					}
+
+					if (e.key === "Escape" && !settingsOverlay.hidden) {
+						setSettingsOpen(false);
+						return;
+					}
+
+					if (!panicEnabled) return;
+					const target = e.target;
+					if (
+						target instanceof HTMLElement &&
+						(target.tagName === "INPUT" ||
+							target.tagName === "TEXTAREA" ||
+							target.tagName === "SELECT" ||
+							target.isContentEditable)
+					) {
+						return;
+					}
+					if (e.key.toLowerCase() === panicKey.toLowerCase()) {
+						e.preventDefault();
+						window.location.replace(panicUrl);
+					}
+				});
+
+				// Clear data
+				clearDataBtn.addEventListener("click", () => {
+					localStorage.clear();
+					location.reload();
+				});
+
+				// Initialize UI & persisted settings
+				renderThemeGrid();
+				renderTypographyGrid();
+				renderCloakGrid();
+				applyTheme(currentThemeId, currentCustomColor);
+				applyFont(currentFontId);
+				syncPanicUI();
+				createTab(true);
+				applyCloak(currentCloakId);
+			})();
+		</script>
 	</body>
 </html>
