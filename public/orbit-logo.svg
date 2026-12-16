@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+	<defs>
+		<!-- Soft outer accretion haze fading completely to transparent -->
+		<radialGradient id="accretion-haze" cx="50%" cy="50%" r="50%">
+			<stop offset="38%" stop-color="#000000" stop-opacity="0" />
+			<stop offset="46%" stop-color="#94a3b8" stop-opacity="0.22" />
+			<stop offset="56%" stop-color="#e2e8f0" stop-opacity="0.34" />
+			<stop offset="68%" stop-color="#ffffff" stop-opacity="0.18" />
+			<stop offset="84%" stop-color="#cbd5e1" stop-opacity="0.05" />
+			<stop offset="100%" stop-color="#000000" stop-opacity="0" />
+		</radialGradient>
+
+		<!-- Subtle smoky swirl ring gradient -->
+		<linearGradient id="ring-sheen" x1="15%" y1="15%" x2="85%" y2="85%">
+			<stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+			<stop offset="35%" stop-color="#cbd5e1" stop-opacity="0.45" />
+			<stop offset="65%" stop-color="#94a3b8" stop-opacity="0.35" />
+			<stop offset="100%" stop-color="#ffffff" stop-opacity="0.92" />
+		</linearGradient>
+
+		<!-- Photon ring right around the event horizon -->
+		<radialGradient id="photon-rim" cx="50%" cy="50%" r="50%">
+			<stop offset="76%" stop-color="#000000" stop-opacity="1" />
+			<stop offset="86%" stop-color="#475569" stop-opacity="0.65" />
+			<stop offset="93%" stop-color="#f8fafc" stop-opacity="0.9" />
+			<stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+		</radialGradient>
+
+		<!-- Soft glow filter for ring and orbiting dots -->
+		<filter id="soft-glow" x="-40%" y="-40%" width="180%" height="180%">
+			<feGaussianBlur stdDeviation="3.5" result="blur" />
+			<feMerge>
+				<feMergeNode in="blur" />
+				<feMergeNode in="SourceGraphic" />
+			</feMerge>
+		</filter>
+
+		<filter id="dot-glow" x="-120%" y="-120%" width="340%" height="340%">
+			<feGaussianBlur stdDeviation="4" result="blur" />
+			<feMerge>
+				<feMergeNode in="blur" />
+				<feMergeNode in="SourceGraphic" />
+			</feMerge>
+		</filter>
+	</defs>
+
+	<!-- Transparent background: only black hole + glow ring + 2 white orbiting dots -->
+	<circle cx="100" cy="100" r="94" fill="url(#accretion-haze)" />
+
+	<!-- Outer faint orbital ring -->
+	<circle
+		cx="100"
+		cy="100"
+		r="64"
+		fill="none"
+		stroke="url(#ring-sheen)"
+		stroke-width="2.2"
+		opacity="0.68"
+		filter="url(#soft-glow)"
+	/>
+
+	<!-- Inner lensing ring -->
+	<circle
+		cx="100"
+		cy="100"
+		r="51"
+		fill="none"
+		stroke="#e2e8f0"
+		stroke-width="1.4"
+		opacity="0.45"
+		filter="url(#soft-glow)"
+	/>
+
+	<!-- Luminous photon rim framing the pitch-black hole -->
+	<circle cx="100" cy="100" r="46" fill="url(#photon-rim)" />
+
+	<!-- Black hole event horizon -->
+	<circle cx="100" cy="100" r="40" fill="#000000" />
+	<circle
+		cx="100"
+		cy="100"
+		r="40.5"
+		fill="none"
+		stroke="#ffffff"
+		stroke-width="1.1"
+		stroke-opacity="0.55"
+	/>
+
+	<!-- 2 bright white dots orbiting on opposite sides -->
+	<g>
+		<animateTransform
+			attributeName="transform"
+			type="rotate"
+			from="-35 100 100"
+			to="325 100 100"
+			dur="12s"
+			repeatCount="indefinite"
+		/>
+		<!-- Dot 1 -->
+		<circle cx="36" cy="100" r="8" fill="#ffffff" opacity="0.38" filter="url(#dot-glow)" />
+		<circle cx="36" cy="100" r="4.6" fill="#ffffff" filter="url(#dot-glow)" />
+		<circle cx="36" cy="100" r="3" fill="#ffffff" />
+
+		<!-- Dot 2 -->
+		<circle cx="164" cy="100" r="8" fill="#ffffff" opacity="0.38" filter="url(#dot-glow)" />
+		<circle cx="164" cy="100" r="4.6" fill="#ffffff" filter="url(#dot-glow)" />
+		<circle cx="164" cy="100" r="3" fill="#ffffff" />
+	</g>
+</svg>

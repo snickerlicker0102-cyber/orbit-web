@@ -21,7 +21,7 @@
 			content="#434c5e"
 		/>
 		<meta name="googlebot" content="index, follow, snippet" />
-		<link id="orbit-favicon" rel="icon" href="favicon.ico" />
+		<link id="orbit-favicon" rel="icon" href="orbit-logo.svg" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
@@ -71,6 +71,10 @@
 
 	<body>
 		<canvas id="starfield" aria-hidden="true"></canvas>
+		<div id="custom-bg-layer" aria-hidden="true" hidden>
+			<div id="custom-bg-image"></div>
+			<div id="custom-bg-dim"></div>
+		</div>
 
 		<header id="browser-chrome">
 			<div class="tab-bar" role="tablist" aria-label="Browser tabs">
@@ -86,19 +90,51 @@
 						+
 					</button>
 				</div>
-				<button
-					type="button"
-					id="settings-btn"
-					class="chrome-icon-btn settings-btn"
-					title="Settings"
-					aria-label="Settings"
-					aria-expanded="false"
-				>
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-						<circle cx="12" cy="12" r="3" />
-						<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-					</svg>
-				</button>
+				<div class="tab-bar-actions">
+					<button
+						type="button"
+						id="games-drawer-btn"
+						class="chrome-icon-btn games-drawer-btn"
+						title="Games & Apps"
+						aria-label="Games & Apps"
+						aria-expanded="false"
+						aria-controls="games-drawer"
+					>
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<rect x="2.5" y="6.5" width="19" height="11" rx="5.5" />
+							<path d="M6.5 12h3M8 10.5v3" />
+							<circle cx="15.5" cy="10.8" r="0.8" fill="currentColor" stroke="none" />
+							<circle cx="17.5" cy="13.2" r="0.8" fill="currentColor" stroke="none" />
+						</svg>
+					</button>
+					<button
+						type="button"
+						id="ai-chat-btn"
+						class="chrome-icon-btn ai-chat-btn"
+						title="Orbit AI"
+						aria-label="Orbit AI"
+						aria-expanded="false"
+						aria-controls="ai-panel"
+					>
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+							<path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" />
+						</svg>
+					</button>
+					<button
+						type="button"
+						id="settings-btn"
+						class="chrome-icon-btn settings-btn"
+						title="Settings"
+						aria-label="Settings"
+						aria-expanded="false"
+					>
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<circle cx="12" cy="12" r="3" />
+							<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+						</svg>
+					</button>
+				</div>
 			</div>
 
 			<div class="nav-bar">
@@ -143,15 +179,34 @@
 					</button>
 				</div>
 				<form id="top-address-form">
-					<input
-						id="top-address-input"
-						type="text"
-						placeholder="Search or enter URL"
-						autocomplete="off"
-						spellcheck="false"
-					/>
+					<div class="address-input-wrap">
+						<input
+							id="top-address-input"
+							type="text"
+							placeholder="Search or enter URL"
+							autocomplete="off"
+							spellcheck="false"
+						/>
+						<button
+							type="button"
+							id="bookmark-star-btn"
+							class="bookmark-star-btn"
+							title="Bookmark this page"
+							aria-label="Bookmark this page"
+							aria-pressed="false"
+							disabled
+						>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5" />
+							</svg>
+						</button>
+					</div>
 				</form>
 			</div>
+			<div id="bookmarks-bar" class="bookmarks-bar" aria-label="Bookmarks bar">
+				<div id="bookmarks-list" class="bookmarks-list"></div>
+			</div>
+			<div id="christmas-lights" class="christmas-lights" aria-hidden="true"></div>
 		</header>
 
 		<div id="viewport-area">
@@ -161,7 +216,9 @@
 						title="Orbit Logo"
 						class="flex-center logo-wrapper header-center"
 					>
-						<img class="logo" src="uv.png" alt="Orbit" />
+						<div class="logo-photon-wrap" aria-hidden="false">
+							<img class="logo" src="orbit-logo.svg" alt="Orbit" />
+						</div>
 						<h1>Orbit | TN</h1>
 					</div>
 					<div class="flex-center desc left-margin">
@@ -177,7 +234,10 @@
 							value="https://duckduckgo.com/?q=%s"
 							type="hidden"
 						/>
-						<input id="uv-address" type="text" placeholder="Search the web freely" />
+						<div class="uv-search-wrap">
+							<canvas id="search-snow-cap" aria-hidden="true"></canvas>
+							<input id="uv-address" type="text" placeholder="Search the web freely" />
+						</div>
 					</form>
 					<div id="quick-links" class="quick-links" aria-label="Quick launch">
 						<button type="button" class="quick-pill" data-url="https://inv.nadeko.net">
@@ -206,12 +266,29 @@
 							</svg>
 							<span>Discord</span>
 						</button>
+						<div id="custom-quick-links" class="custom-quick-links"></div>
+						<button
+							type="button"
+							id="add-quick-link-btn"
+							class="quick-pill quick-pill-add"
+							title="Add custom shortcut"
+							aria-label="Add custom shortcut"
+						>
+							<span aria-hidden="true">+</span>
+						</button>
 					</div>
 					<div class="desc left-margin error-box">
 						<p id="uv-error"></p>
 						<pre id="uv-error-code"></pre>
 					</div>
 				</main>
+				<div id="space-hud-pill" class="space-hud-pill" aria-label="Space HUD status">
+					<span id="hud-time" class="hud-item">--:--</span>
+					<span class="hud-sep" aria-hidden="true">•</span>
+					<span id="hud-date" class="hud-item">---</span>
+					<span class="hud-sep" aria-hidden="true">•</span>
+					<span id="hud-battery" class="hud-item">Battery --</span>
+				</div>
 				<footer>
 					<div>
 						<a
@@ -264,7 +341,19 @@
 			</div>
 
 			<div class="settings-container">
-				<!-- 1. Color Theme -->
+				<!-- 1. Seasonal Theme -->
+				<div class="settings-section" id="section-seasonal">
+					<div class="settings-meta">
+						<h2>Seasonal Theme</h2>
+						<p>Automatically adapts Orbit by month, or lock in any seasonal space theme year-round.</p>
+					</div>
+					<div class="settings-control">
+						<div id="seasonal-grid" class="seasonal-grid"></div>
+						<p id="seasonal-status-note" class="settings-status-note"></p>
+					</div>
+				</div>
+
+				<!-- 2. Color Theme -->
 				<div class="settings-section" id="section-theme">
 					<div class="settings-meta">
 						<h2>Color theme</h2>
@@ -299,7 +388,94 @@
 					<div class="settings-control" id="typography-groups"></div>
 				</div>
 
-				<!-- 3. Tab launcher -->
+				<!-- 3. Custom Background -->
+				<div class="settings-section" id="section-background">
+					<div class="settings-meta">
+						<h2>Custom Background</h2>
+						<p>Set a custom wallpaper from an image URL or local file, or restore the animated space starfield.</p>
+					</div>
+					<div class="settings-control">
+						<div class="settings-card bg-settings-card">
+							<div class="bg-url-field">
+								<label for="bg-url-input">Image URL</label>
+								<div class="bg-url-row">
+									<input
+										type="url"
+										id="bg-url-input"
+										class="panic-input bg-url-input"
+										placeholder="https://example.com/wallpaper.jpg"
+										autocomplete="off"
+									/>
+									<input
+										type="file"
+										id="bg-file-input"
+										accept="image/*"
+										hidden
+									/>
+									<button
+										type="button"
+										id="bg-upload-btn"
+										class="settings-secondary-btn"
+									>
+										Upload Local Image
+									</button>
+								</div>
+							</div>
+
+							<div class="bg-slider-field">
+								<div class="bg-slider-header">
+									<label for="bg-dim-slider">Dim / Overlay Darkness</label>
+									<span id="bg-dim-value" class="bg-dim-value">45%</span>
+								</div>
+								<input
+									type="range"
+									id="bg-dim-slider"
+									class="bg-dim-slider"
+									min="0"
+									max="90"
+									step="1"
+									value="45"
+								/>
+							</div>
+
+							<div class="bg-actions">
+								<button
+									type="button"
+									id="bg-reset-btn"
+									class="settings-secondary-btn"
+								>
+									Reset to Space Starfield
+								</button>
+								<button
+									type="button"
+									id="bg-apply-btn"
+									class="settings-primary-btn"
+								>
+									Apply
+								</button>
+							</div>
+							<p id="bg-status-note" class="settings-status-note"></p>
+						</div>
+					</div>
+				</div>
+
+				<!-- 4. Bookmarks Bar -->
+				<div class="settings-section" id="section-bookmarks">
+					<div class="settings-meta">
+						<h2>Bookmarks Bar</h2>
+						<p>Show or hide the slim bookmarks bar under the address bar</p>
+					</div>
+					<div class="settings-control">
+						<div class="settings-card">
+							<label class="panic-checkbox-label">
+								<input type="checkbox" id="bookmarks-bar-toggle" checked />
+								<span>Show bookmarks bar</span>
+							</label>
+						</div>
+					</div>
+				</div>
+
+				<!-- 5. Tab launcher -->
 				<div class="settings-section" id="section-launcher">
 					<div class="settings-meta">
 						<h2>Tab launcher</h2>
@@ -319,7 +495,7 @@
 					</div>
 				</div>
 
-				<!-- 4. Tab Cloaker -->
+				<!-- 5. Tab Cloaker -->
 				<div class="settings-section" id="section-cloaker">
 					<div class="settings-meta">
 						<h2>Tab Cloaker</h2>
@@ -330,7 +506,7 @@
 					</div>
 				</div>
 
-				<!-- 5. Panic Key -->
+				<!-- 6. Panic Key -->
 				<div class="settings-section" id="section-panic">
 					<div class="settings-meta">
 						<h2>Panic Key</h2>
@@ -387,7 +563,7 @@
 					</div>
 				</div>
 
-				<!-- 6. Clear data -->
+				<!-- 7. Clear data -->
 				<div class="settings-section" id="section-clear">
 					<div class="settings-meta">
 						<h2>Clear data</h2>
@@ -408,6 +584,147 @@
 			</div>
 		</section>
 
+		<div id="games-drawer" class="games-drawer" role="dialog" aria-modal="false" aria-labelledby="games-drawer-title" hidden>
+			<div class="games-drawer-header">
+				<h2 id="games-drawer-title">Games &amp; Apps</h2>
+				<span class="games-drawer-hint">Opens in active tab</span>
+			</div>
+			<div id="games-grid" class="games-grid"></div>
+		</div>
+
+		<div id="quick-link-modal-backdrop" class="quick-link-modal-backdrop" hidden>
+			<div
+				id="quick-link-modal"
+				class="quick-link-modal"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="quick-link-modal-title"
+			>
+				<h2 id="quick-link-modal-title">Add Quick Shortcut</h2>
+				<form id="quick-link-form" class="quick-link-form">
+					<div class="panic-field">
+						<label for="quick-link-name-input">Site Name</label>
+						<input
+							type="text"
+							id="quick-link-name-input"
+							class="panic-input"
+							placeholder="e.g. GitHub"
+							maxlength="24"
+							required
+						/>
+					</div>
+					<div class="panic-field">
+						<label for="quick-link-url-input">Site URL</label>
+						<input
+							type="text"
+							id="quick-link-url-input"
+							class="panic-input"
+							placeholder="https://github.com"
+							required
+						/>
+					</div>
+					<div class="quick-link-modal-actions">
+						<button type="button" id="quick-link-cancel-btn" class="settings-secondary-btn">
+							Cancel
+						</button>
+						<button type="submit" class="settings-primary-btn">
+							Add Shortcut
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<div id="ai-backdrop" class="ai-backdrop" hidden></div>
+		<aside
+			id="ai-panel"
+			class="ai-panel"
+			role="dialog"
+			aria-modal="false"
+			aria-labelledby="ai-panel-title"
+			aria-hidden="true"
+		>
+			<div class="ai-panel-header">
+				<div class="ai-panel-brand">
+					<span class="ai-panel-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+							<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+							<path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" />
+						</svg>
+					</span>
+					<div>
+						<h2 id="ai-panel-title">Orbit AI</h2>
+						<span class="ai-panel-subtitle">Free via Pollinations AI</span>
+					</div>
+				</div>
+				<div class="ai-panel-header-actions">
+					<button
+						type="button"
+						id="ai-clear-btn"
+						class="ai-clear-btn"
+						title="Clear Chat"
+					>
+						Clear Chat
+					</button>
+					<button
+						type="button"
+						id="ai-close-btn"
+						class="ai-close-btn"
+						title="Close Orbit AI"
+						aria-label="Close Orbit AI"
+					>
+						×
+					</button>
+				</div>
+			</div>
+
+			<div id="ai-messages" class="ai-messages" aria-live="polite">
+				<div id="ai-empty-state" class="ai-empty-state">
+					<div class="ai-empty-badge" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+							<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+							<path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" />
+						</svg>
+					</div>
+					<h3>How can I help today?</h3>
+					<p>Ask anything, brainstorm, or pick a quick starter below.</p>
+					<div class="ai-starter-chips">
+						<button type="button" class="ai-chip" data-chip="Summarize a page">
+							Summarize a page
+						</button>
+						<button type="button" class="ai-chip" data-chip="Homework helper">
+							Homework helper
+						</button>
+						<button type="button" class="ai-chip" data-chip="Write a message">
+							Write a message
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<form id="ai-form" class="ai-input-form">
+				<textarea
+					id="ai-input"
+					class="ai-input"
+					rows="1"
+					placeholder="Message Orbit AI..."
+					aria-label="Message Orbit AI"
+				></textarea>
+				<button
+					type="submit"
+					id="ai-send-btn"
+					class="ai-send-btn"
+					title="Send"
+					aria-label="Send message"
+				>
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M22 2L11 13" />
+						<path d="M22 2L15 22l-4-9-9-4 20-7z" />
+					</svg>
+				</button>
+			</form>
+		</aside>
+
 		<script>
 			(() => {
 				const canvas = document.getElementById("starfield");
@@ -427,6 +744,8 @@
 				let bgBottom = "#0b0e17";
 				let starPalette = ["255, 255, 255", "255, 255, 255", "204, 226, 255", "186, 214, 255"];
 				let shootTailRgb = "186, 214, 255";
+				let activeSeason = "default";
+				let seasonalParticles = [];
 
 				let width = 0;
 				let height = 0;
@@ -438,9 +757,347 @@
 				let mouseX = 0;
 				let mouseY = 0;
 				let lastTime = performance.now();
+				let paused = false;
+				let rafId = null;
 
 				function rand(min, max) {
 					return min + Math.random() * (max - min);
+				}
+
+				function createSeasonalParticles() {
+					seasonalParticles = [];
+					const w = Math.max(width, 320);
+					const h = Math.max(height, 320);
+
+					if (activeSeason === "christmas") {
+						for (let i = 0; i < 90; i++) {
+							const layer = i < 32 ? 0 : i < 68 ? 1 : 2;
+							const r = layer === 0 ? rand(1.4, 2.2) : layer === 1 ? rand(2.2, 3.6) : rand(3.4, 5.2);
+							const vy = layer === 0 ? rand(14, 22) : layer === 1 ? rand(22, 34) : rand(30, 44);
+							const alpha = layer === 0 ? rand(0.36, 0.56) : layer === 1 ? rand(0.6, 0.84) : rand(0.76, 0.96);
+							seasonalParticles.push({
+								kind: "snow",
+								x: Math.random() * w,
+								y: Math.random() * h,
+								size: r,
+								vy,
+								vx: rand(-7, 7),
+								swayAmp: rand(6, 18),
+								swayFreq: rand(0.45, 0.95),
+								phase: Math.random() * Math.PI * 2,
+								alpha,
+								tint: i % 3 === 0 ? "232, 244, 255" : "255, 255, 255",
+							});
+						}
+					} else if (activeSeason === "halloween") {
+						for (let i = 0; i < 15; i++) {
+							const dirX = i % 2 === 0 ? 1 : -1;
+							const dirY = i % 3 === 0 ? 1 : -1;
+							seasonalParticles.push({
+								kind: "pumpkin",
+								x: Math.random() * w,
+								y: Math.random() * h,
+								size: rand(11, 18),
+								vx: dirX * rand(5, 12),
+								vy: dirY * rand(3, 8),
+								swayAmp: rand(4, 10),
+								swayFreq: rand(0.5, 1.1),
+								phase: Math.random() * Math.PI * 2,
+								alpha: rand(0.7, 0.92),
+							});
+						}
+					} else if (activeSeason === "thanksgiving") {
+						for (let i = 0; i < 5; i++) {
+							const dir = i % 2 === 0 ? 1 : -1;
+							seasonalParticles.push({
+								kind: "turkey",
+								x: (w / 5) * i + rand(10, 60),
+								yOffset: rand(14, 24),
+								size: rand(12, 15.5),
+								vx: dir * rand(42, 68),
+								dir,
+								phase: Math.random() * Math.PI * 2,
+								alpha: 0.94,
+							});
+						}
+					}
+				}
+
+				// Snow accumulation exclusively along the homepage search bar (#uv-address)
+				const snowCapCanvas = document.getElementById("search-snow-cap");
+				const snowCapCtx = snowCapCanvas ? snowCapCanvas.getContext("2d") : null;
+				const snowSearchInput = document.getElementById("uv-address");
+				const snowHomeScreen = document.getElementById("home-screen");
+				const SNOW_BINS = 84;
+				let snowBins = new Float32Array(SNOW_BINS);
+				let snowNeedsRedraw = true;
+
+				const BOTTOM_SNOW_BINS = 140;
+				let bottomSnowBins = new Float32Array(BOTTOM_SNOW_BINS);
+
+				function resetSearchSnowCap() {
+					snowBins = new Float32Array(SNOW_BINS);
+					for (let i = 0; i < SNOW_BINS; i++) {
+						const t = i / (SNOW_BINS - 1);
+						const edgeFade = Math.pow(Math.sin(t * Math.PI), 0.48);
+						snowBins[i] = edgeFade * (4.2 + 1.4 * Math.sin(t * Math.PI * 5) + 0.7 * Math.cos(t * Math.PI * 11));
+					}
+					snowNeedsRedraw = true;
+
+					bottomSnowBins = new Float32Array(BOTTOM_SNOW_BINS);
+					for (let i = 0; i < BOTTOM_SNOW_BINS; i++) {
+						const t = i / (BOTTOM_SNOW_BINS - 1);
+						bottomSnowBins[i] = 6.5 + 2.4 * Math.sin(t * Math.PI * 4.5 + 0.6) + 1.3 * Math.cos(t * Math.PI * 9);
+					}
+				}
+
+				function maxSnowAt(t) {
+					return 17 * Math.pow(Math.sin(t * Math.PI), 0.48);
+				}
+
+				function depositSnowOnSearchBar(tNorm) {
+					const t = Math.min(1, Math.max(0, tNorm));
+					const center = Math.round(t * (SNOW_BINS - 1));
+					for (let offset = -4; offset <= 4; offset++) {
+						const idx = center + offset;
+						if (idx < 0 || idx >= SNOW_BINS) continue;
+						const bt = idx / (SNOW_BINS - 1);
+						const falloff = 1 - Math.abs(offset) / 5;
+						snowBins[idx] = Math.min(maxSnowAt(bt), snowBins[idx] + 0.75 * falloff);
+					}
+					snowNeedsRedraw = true;
+				}
+
+				function getBottomSnowHeightAt(x) {
+					const t = Math.min(1, Math.max(0, x / Math.max(width, 1)));
+					const idx = Math.min(BOTTOM_SNOW_BINS - 1, Math.max(0, Math.round(t * (BOTTOM_SNOW_BINS - 1))));
+					return bottomSnowBins[idx];
+				}
+
+				function depositBottomSnow(x) {
+					const t = Math.min(1, Math.max(0, x / Math.max(width, 1)));
+					const center = Math.round(t * (BOTTOM_SNOW_BINS - 1));
+					for (let offset = -4; offset <= 4; offset++) {
+						const idx = center + offset;
+						if (idx < 0 || idx >= BOTTOM_SNOW_BINS) continue;
+						const falloff = 1 - Math.abs(offset) / 5;
+						bottomSnowBins[idx] = Math.min(30, bottomSnowBins[idx] + 0.7 * falloff);
+					}
+				}
+
+				function drawBottomSnowPile() {
+					if (activeSeason !== "christmas" || width <= 0 || height <= 0) return;
+					ctx.save();
+					ctx.beginPath();
+					ctx.moveTo(0, height);
+					for (let i = 0; i < BOTTOM_SNOW_BINS; i++) {
+						const x = (i / (BOTTOM_SNOW_BINS - 1)) * width;
+						const y = height - bottomSnowBins[i];
+						if (i === 0) {
+							ctx.lineTo(x, y);
+						} else {
+							const prevX = ((i - 1) / (BOTTOM_SNOW_BINS - 1)) * width;
+							const prevY = height - bottomSnowBins[i - 1];
+							ctx.quadraticCurveTo(prevX, prevY, (prevX + x) * 0.5, (prevY + y) * 0.5);
+						}
+					}
+					ctx.lineTo(width, height);
+					ctx.closePath();
+
+					const grad = ctx.createLinearGradient(0, height - 30, 0, height);
+					grad.addColorStop(0, "rgba(255, 255, 255, 0.96)");
+					grad.addColorStop(0.55, "rgba(226, 239, 254, 0.95)");
+					grad.addColorStop(1, "rgba(191, 219, 254, 0.92)");
+					ctx.fillStyle = grad;
+					ctx.fill();
+
+					ctx.strokeStyle = "rgba(255, 255, 255, 0.78)";
+					ctx.lineWidth = 1.1;
+					ctx.stroke();
+					ctx.restore();
+				}
+
+				function drawSearchSnowCap() {
+					if (!snowCapCanvas || !snowCapCtx || !snowSearchInput) return;
+					if (activeSeason !== "christmas" || !snowHomeScreen || snowHomeScreen.hidden) {
+						snowCapCanvas.hidden = true;
+						return;
+					}
+					const capW = Math.max(0, Math.round(snowSearchInput.clientWidth - 20));
+					const capH = 22;
+					if (capW <= 0) return;
+					snowCapCanvas.hidden = false;
+
+					const dpr = Math.min(window.devicePixelRatio || 1, 2);
+					if (snowCapCanvas.width !== Math.floor(capW * dpr) || snowCapCanvas.height !== Math.floor(capH * dpr)) {
+						snowCapCanvas.width = Math.floor(capW * dpr);
+						snowCapCanvas.height = Math.floor(capH * dpr);
+						snowCapCanvas.style.width = `${capW}px`;
+						snowCapCanvas.style.height = `${capH}px`;
+						snowNeedsRedraw = true;
+					}
+					if (!snowNeedsRedraw) return;
+					snowNeedsRedraw = false;
+
+					snowCapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+					snowCapCtx.clearRect(0, 0, capW, capH);
+
+					const baseY = capH - 1;
+					snowCapCtx.beginPath();
+					snowCapCtx.moveTo(0, baseY);
+					for (let i = 0; i < SNOW_BINS; i++) {
+						const x = (i / (SNOW_BINS - 1)) * capW;
+						const y = Math.max(1.5, baseY - snowBins[i]);
+						if (i === 0) {
+							snowCapCtx.lineTo(x, y);
+						} else {
+							const prevX = ((i - 1) / (SNOW_BINS - 1)) * capW;
+							const prevY = Math.max(1.5, baseY - snowBins[i - 1]);
+							const midX = (prevX + x) * 0.5;
+							const midY = (prevY + y) * 0.5;
+							snowCapCtx.quadraticCurveTo(prevX, prevY, midX, midY);
+						}
+					}
+					snowCapCtx.lineTo(capW, baseY);
+					snowCapCtx.closePath();
+
+					const grad = snowCapCtx.createLinearGradient(0, 0, 0, baseY);
+					grad.addColorStop(0, "rgba(255, 255, 255, 0.98)");
+					grad.addColorStop(0.55, "rgba(229, 241, 255, 0.96)");
+					grad.addColorStop(1, "rgba(191, 219, 254, 0.92)");
+					snowCapCtx.fillStyle = grad;
+					snowCapCtx.fill();
+
+					snowCapCtx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+					snowCapCtx.lineWidth = 1;
+					snowCapCtx.stroke();
+				}
+
+				function drawPumpkin(x, y, r, rot, alpha) {
+					ctx.save();
+					ctx.translate(x, y);
+					ctx.rotate(rot);
+					ctx.globalAlpha = alpha;
+					ctx.shadowColor = "rgba(251, 146, 60, 0.5)";
+					ctx.shadowBlur = 10;
+
+					// Stem
+					ctx.fillStyle = "#65a30d";
+					ctx.beginPath();
+					ctx.moveTo(-r * 0.14, -r * 0.66);
+					ctx.quadraticCurveTo(0, -r * 1.15, r * 0.22, -r * 1.02);
+					ctx.lineTo(r * 0.14, -r * 0.64);
+					ctx.closePath();
+					ctx.fill();
+
+					// Ribbed pumpkin lobes
+					ctx.fillStyle = "#ea580c";
+					ctx.beginPath();
+					ctx.ellipse(-r * 0.42, 0, r * 0.48, r * 0.72, 0, 0, Math.PI * 2);
+					ctx.ellipse(r * 0.42, 0, r * 0.48, r * 0.72, 0, 0, Math.PI * 2);
+					ctx.fill();
+
+					ctx.fillStyle = "#f97316";
+					ctx.beginPath();
+					ctx.ellipse(0, 0, r * 0.52, r * 0.78, 0, 0, Math.PI * 2);
+					ctx.fill();
+
+					ctx.shadowBlur = 0;
+					// Glowing eyes & grin
+					ctx.fillStyle = "#fef08a";
+					ctx.beginPath();
+					ctx.moveTo(-r * 0.34, -r * 0.08);
+					ctx.lineTo(-r * 0.14, -r * 0.28);
+					ctx.lineTo(-r * 0.08, -r * 0.06);
+					ctx.closePath();
+					ctx.moveTo(r * 0.34, -r * 0.08);
+					ctx.lineTo(r * 0.14, -r * 0.28);
+					ctx.lineTo(r * 0.08, -r * 0.06);
+					ctx.closePath();
+					ctx.fill();
+
+					ctx.beginPath();
+					ctx.arc(0, r * 0.18, r * 0.34, 0.15 * Math.PI, 0.85 * Math.PI);
+					ctx.lineWidth = Math.max(1.2, r * 0.12);
+					ctx.strokeStyle = "#fef08a";
+					ctx.stroke();
+
+					ctx.restore();
+				}
+
+				function drawTurkey(x, y, s, dir, stride, alpha) {
+					const bob = Math.abs(Math.sin(stride)) * 2.4;
+					const legSwing = Math.sin(stride) * 0.45;
+					ctx.save();
+					ctx.translate(x, y - bob);
+					ctx.scale(dir, 1);
+					ctx.globalAlpha = alpha;
+
+					// Fanned autumn tail feathers
+					const featherColors = ["#dc2626", "#ea580c", "#fbbf24", "#d97706", "#b45309"];
+					for (let f = 0; f < featherColors.length; f++) {
+						const ang = -0.95 + f * 0.26;
+						ctx.save();
+						ctx.translate(-s * 0.38, -s * 0.15);
+						ctx.rotate(ang);
+						ctx.fillStyle = featherColors[f];
+						ctx.beginPath();
+						ctx.ellipse(-s * 0.42, 0, s * 0.48, s * 0.17, 0, 0, Math.PI * 2);
+						ctx.fill();
+						ctx.restore();
+					}
+
+					// Running legs
+					ctx.strokeStyle = "#f59e0b";
+					ctx.lineWidth = 1.6;
+					ctx.lineCap = "round";
+					ctx.beginPath();
+					ctx.moveTo(-s * 0.06, s * 0.34);
+					ctx.lineTo(-s * 0.06 + Math.sin(legSwing) * s * 0.34, s * 0.72);
+					ctx.moveTo(s * 0.12, s * 0.34);
+					ctx.lineTo(s * 0.12 - Math.sin(legSwing) * s * 0.34, s * 0.72);
+					ctx.stroke();
+
+					// Plump body
+					ctx.fillStyle = "#78350f";
+					ctx.beginPath();
+					ctx.ellipse(0, s * 0.04, s * 0.54, s * 0.42, 0, 0, Math.PI * 2);
+					ctx.fill();
+
+					// Wing highlight
+					ctx.fillStyle = "#92400e";
+					ctx.beginPath();
+					ctx.ellipse(-s * 0.08, s * 0.08, s * 0.32, s * 0.2, -0.2, 0, Math.PI * 2);
+					ctx.fill();
+
+					// Neck & head
+					ctx.fillStyle = "#92400e";
+					ctx.beginPath();
+					ctx.arc(s * 0.48, -s * 0.28, s * 0.23, 0, Math.PI * 2);
+					ctx.fill();
+
+					// Beak
+					ctx.fillStyle = "#fbbf24";
+					ctx.beginPath();
+					ctx.moveTo(s * 0.67, -s * 0.31);
+					ctx.lineTo(s * 0.9, -s * 0.24);
+					ctx.lineTo(s * 0.67, -s * 0.18);
+					ctx.closePath();
+					ctx.fill();
+
+					// Red wattle
+					ctx.fillStyle = "#ef4444";
+					ctx.beginPath();
+					ctx.ellipse(s * 0.63, -s * 0.12, s * 0.09, s * 0.14, 0.2, 0, Math.PI * 2);
+					ctx.fill();
+
+					// Eye
+					ctx.fillStyle = "#ffffff";
+					ctx.beginPath();
+					ctx.arc(s * 0.53, -s * 0.33, Math.max(1.2, s * 0.06), 0, Math.PI * 2);
+					ctx.fill();
+
+					ctx.restore();
 				}
 
 				function createStars() {
@@ -478,6 +1135,9 @@
 							star.y = ((star.y % height) + height) % height;
 						}
 					}
+					if (seasonalParticles.length === 0 && activeSeason !== "default") {
+						createSeasonalParticles();
+					}
 				}
 
 				function spawnShootingStar() {
@@ -495,6 +1155,8 @@
 				}
 
 				function drawFrame(now) {
+					rafId = null;
+					if (paused) return;
 					const dt = Math.min((now - lastTime) / 1000, 0.05);
 					lastTime = now;
 
@@ -514,7 +1176,7 @@
 					const wrapH = height + pad * 2;
 
 					for (const s of stars) {
-						if (!reducedMotion) {
+						if (!reducedMotion && activeSeason !== "christmas") {
 							s.y -= s.speed * dt;
 							s.x -= s.speed * 0.18 * dt;
 							if (s.y < -pad) s.y += wrapH;
@@ -530,7 +1192,83 @@
 						ctx.fill();
 					}
 
-					if (!reducedMotion) {
+					const snowRect =
+						activeSeason === "christmas" && snowSearchInput && snowHomeScreen && !snowHomeScreen.hidden
+							? snowSearchInput.getBoundingClientRect()
+							: null;
+
+					for (const p of seasonalParticles) {
+						if (p.kind === "turkey") {
+							if (!reducedMotion) {
+								p.x += p.vx * dt;
+								if (p.x > width + 36) p.x = -36;
+								if (p.x < -36) p.x = width + 36;
+							}
+							const ty = height - p.yOffset;
+							const stride = reducedMotion ? 0 : now * 0.015 + p.phase;
+							drawTurkey(p.x, ty, p.size, p.dir, stride, p.alpha);
+							continue;
+						}
+
+						if (p.kind === "pumpkin") {
+							if (!reducedMotion) {
+								p.x += p.vx * dt;
+								p.y += (p.vy + Math.sin(now * 0.001 * p.swayFreq + p.phase) * p.swayAmp) * dt;
+								if (p.y > height + 30) p.y = -30;
+								if (p.y < -30) p.y = height + 30;
+								if (p.x > width + 30) p.x = -30;
+								if (p.x < -30) p.x = width + 30;
+							}
+							const rot = reducedMotion ? 0 : Math.sin(now * 0.0012 + p.phase) * 0.16;
+							drawPumpkin(p.x, p.y, p.size, rot, p.alpha);
+							continue;
+						}
+
+						if (!reducedMotion) {
+							p.y += p.vy * dt;
+							p.x += (p.vx + Math.sin(now * 0.001 * p.swayFreq + p.phase) * p.swayAmp) * dt;
+							const bottomSurfaceY = height - getBottomSnowHeightAt(p.x);
+							if (
+								snowRect &&
+								snowRect.width > 40 &&
+								p.y >= snowRect.top - 2 &&
+								p.y <= snowRect.top + 8 &&
+								p.x >= snowRect.left + 12 &&
+								p.x <= snowRect.right - 12
+							) {
+								const tNorm = (p.x - (snowRect.left + 12)) / (snowRect.width - 24);
+								depositSnowOnSearchBar(tNorm);
+								p.y = -rand(6, 28);
+								p.x = Math.random() * width;
+							} else if (activeSeason === "christmas" && p.y >= bottomSurfaceY) {
+								depositBottomSnow(p.x);
+								p.y = -rand(6, 28);
+								p.x = Math.random() * width;
+							} else {
+								if (p.y > height + 16) p.y = -16;
+								if (p.y < -32) p.y = height + 16;
+								if (p.x > width + 20) p.x = -20;
+								if (p.x < -20) p.x = width + 20;
+							}
+						}
+
+						if (p.kind === "snow") {
+							ctx.fillStyle = `rgba(${p.tint}, ${(p.alpha * 0.24).toFixed(3)})`;
+							ctx.beginPath();
+							ctx.arc(p.x, p.y, p.size * 1.85, 0, Math.PI * 2);
+							ctx.fill();
+
+							ctx.fillStyle = `rgba(${p.tint}, ${p.alpha.toFixed(3)})`;
+							ctx.beginPath();
+							ctx.arc(p.x, p.y, p.size * 0.72, 0, Math.PI * 2);
+							ctx.fill();
+						}
+					}
+
+					drawBottomSnowPile();
+					drawSearchSnowCap();
+
+					if (!reducedMotion && activeSeason !== "christmas") {
 						if (!shootingStar && now >= nextShootAt) {
 							spawnShootingStar();
 							nextShootAt = now + rand(5500, 11500);
@@ -558,16 +1296,51 @@
 								ctx.stroke();
 							}
 						}
-						requestAnimationFrame(drawFrame);
+					}
+					if (!reducedMotion && !paused) {
+						rafId = requestAnimationFrame(drawFrame);
 					}
 				}
 
 				window.__orbitStarfield = {
-					setPalette({ top, bottom, starRgb }) {
+					setPalette({ top, bottom, starRgb, customPalette }) {
 						bgTop = top;
 						bgBottom = bottom;
 						shootTailRgb = starRgb;
-						starPalette = ["255, 255, 255", "255, 255, 255", starRgb, starRgb];
+						starPalette = Array.isArray(customPalette) && customPalette.length
+							? customPalette
+							: ["255, 255, 255", "255, 255, 255", starRgb, starRgb];
+						if (reducedMotion && !paused) {
+							drawFrame(performance.now());
+						}
+					},
+					setSeason(seasonId) {
+						const nextSeason = seasonId || "default";
+						if (activeSeason !== nextSeason) {
+							activeSeason = nextSeason;
+							createSeasonalParticles();
+							if (activeSeason === "christmas") {
+								resetSearchSnowCap();
+							} else {
+								snowBins = new Float32Array(SNOW_BINS);
+								drawSearchSnowCap();
+							}
+						}
+						if (reducedMotion && !paused) {
+							drawFrame(performance.now());
+						}
+					},
+					setPaused(nextPaused) {
+						paused = Boolean(nextPaused);
+						if (paused) {
+							if (rafId !== null) {
+								cancelAnimationFrame(rafId);
+								rafId = null;
+							}
+						} else if (rafId === null) {
+							lastTime = performance.now();
+							rafId = requestAnimationFrame(drawFrame);
+						}
 					},
 				};
 
@@ -582,7 +1355,7 @@
 				});
 
 				resize();
-				requestAnimationFrame(drawFrame);
+				rafId = requestAnimationFrame(drawFrame);
 			})();
 		</script>
 
@@ -594,13 +1367,99 @@
 
 				const STORAGE_KEYS = {
 					theme: "orbit.theme",
+					seasonalTheme: "orbit.seasonalTheme",
 					customColor: "orbit.customColor",
 					font: "orbit.font",
+					bgImage: "orbit.bgImage",
+					bgDim: "orbit.bgDim",
+					bookmarks: "orbit.bookmarks",
+					bookmarksBarVisible: "orbit.bookmarksBarVisible",
+					customQuickLinks: "orbit.customQuickLinks",
 					cloak: "orbit.cloak",
 					panicUrl: "orbit.panicUrl",
 					panicKey: "orbit.panicKey",
 					panicEnabled: "orbit.panicEnabled",
 				};
+
+				const SEASONAL_THEMES = {
+					default: {
+						id: "default",
+						name: "Default Space",
+						subtitle: "Obsidian & ice-blue stars",
+						swatchTop: "#05060a",
+						swatchBottom: "#0b0e17",
+						swatchAccent: "#93c5fd",
+					},
+					halloween: {
+						id: "halloween",
+						name: "Halloween (Oct)",
+						subtitle: "Midnight purple & pumpkins",
+						swatchTop: "#090414",
+						swatchBottom: "#190a2b",
+						swatchAccent: "#fb923c",
+						palette: {
+							top: "#090414",
+							bottom: "#190a2b",
+							chromeBg: "rgba(12, 6, 24, 0.9)",
+							navBg: "rgba(22, 11, 38, 0.96)",
+							borderSubtle: "rgba(251, 146, 60, 0.24)",
+							accent: "#fb923c",
+							accentBorder: "rgba(251, 146, 60, 0.56)",
+							accentGlow: "rgba(168, 85, 247, 0.28)",
+							starRgb: "251, 146, 60",
+							customPalette: ["255, 255, 255", "251, 146, 60", "249, 115, 22", "192, 132, 252"],
+						},
+					},
+					thanksgiving: {
+						id: "thanksgiving",
+						name: "Thanksgiving (Nov)",
+						subtitle: "Espresso, amber & turkeys",
+						swatchTop: "#100905",
+						swatchBottom: "#231409",
+						swatchAccent: "#fbbf24",
+						palette: {
+							top: "#100905",
+							bottom: "#231409",
+							chromeBg: "rgba(18, 10, 5, 0.9)",
+							navBg: "rgba(28, 16, 8, 0.96)",
+							borderSubtle: "rgba(245, 158, 11, 0.24)",
+							accent: "#fbbf24",
+							accentBorder: "rgba(245, 158, 11, 0.56)",
+							accentGlow: "rgba(234, 88, 12, 0.26)",
+							starRgb: "251, 191, 36",
+							customPalette: ["255, 248, 225", "251, 191, 36", "245, 158, 11", "234, 88, 12"],
+						},
+					},
+					christmas: {
+						id: "christmas",
+						name: "Christmas (Dec)",
+						subtitle: "Winter navy & snowflakes",
+						swatchTop: "#040814",
+						swatchBottom: "#0b192c",
+						swatchAccent: "#34d399",
+						palette: {
+							top: "#040814",
+							bottom: "#0b192c",
+							chromeBg: "rgba(7, 13, 27, 0.9)",
+							navBg: "rgba(11, 22, 42, 0.96)",
+							borderSubtle: "rgba(186, 230, 253, 0.22)",
+							accent: "#34d399",
+							accentBorder: "rgba(248, 113, 113, 0.56)",
+							accentGlow: "rgba(253, 230, 138, 0.26)",
+							starRgb: "186, 230, 253",
+							customPalette: ["255, 255, 255", "186, 230, 253", "253, 230, 138", "110, 231, 183"],
+						},
+					},
+				};
+
+				const GAMES_AND_APPS = [
+					{ id: "nowgg", name: "now.gg", subtitle: "Cloud Mobile Games", url: "https://now.gg", badge: "NG", accent: "#a855f7" },
+					{ id: "poki", name: "Poki", subtitle: "Web Arcade", url: "https://poki.com", badge: "PK", accent: "#38bdf8" },
+					{ id: "1v1lol", name: "1v1.LOL", subtitle: "Arena Shooter", url: "https://1v1.lol", badge: "1V", accent: "#f97316" },
+					{ id: "crazygames", name: "CrazyGames", subtitle: "Browser Games", url: "https://www.crazygames.com", badge: "CG", accent: "#818cf8" },
+					{ id: "coolmath", name: "Coolmath Games", subtitle: "Puzzle & Logic", url: "https://www.coolmathgames.com", badge: "CM", accent: "#eab308" },
+					{ id: "geforcenow", name: "GeForce NOW", subtitle: "Cloud Gaming", url: "https://play.geforcenow.com", badge: "GF", accent: "#22c55e" },
+				];
 
 				const THEMES = [
 					{ id: "red", name: "Red", accent: "#f87171" },
@@ -691,8 +1550,8 @@
 						id: "orbit",
 						name: "Orbit",
 						title: "Orbit | Sophisticated Web Proxy",
-						icon: "favicon.ico",
-						previewIcon: "uv.png",
+						icon: "orbit-logo.svg",
+						previewIcon: "orbit-logo.svg",
 					},
 					{
 						id: "google",
@@ -778,6 +1637,8 @@
 				const settingsBtn = document.getElementById("settings-btn");
 				const settingsOverlay = document.getElementById("settings-overlay");
 				const settingsCloseBtn = document.getElementById("settings-close-btn");
+				const seasonalGrid = document.getElementById("seasonal-grid");
+				const seasonalStatusNote = document.getElementById("seasonal-status-note");
 				const themeGrid = document.getElementById("theme-grid");
 				const customColorRow = document.getElementById("custom-color-row");
 				const customColorHex = document.getElementById("custom-color-hex");
@@ -794,30 +1655,100 @@
 				const panicStatusNote = document.getElementById("panic-status-note");
 				const clearDataBtn = document.getElementById("clear-data-btn");
 
+				const starfieldCanvas = document.getElementById("starfield");
+				const customBgLayer = document.getElementById("custom-bg-layer");
+				const customBgImageEl = document.getElementById("custom-bg-image");
+				const customBgDimEl = document.getElementById("custom-bg-dim");
+				const bgUrlInput = document.getElementById("bg-url-input");
+				const bgFileInput = document.getElementById("bg-file-input");
+				const bgUploadBtn = document.getElementById("bg-upload-btn");
+				const bgDimSlider = document.getElementById("bg-dim-slider");
+				const bgDimValue = document.getElementById("bg-dim-value");
+				const bgApplyBtn = document.getElementById("bg-apply-btn");
+				const bgResetBtn = document.getElementById("bg-reset-btn");
+				const bgStatusNote = document.getElementById("bg-status-note");
+
+				const aiChatBtn = document.getElementById("ai-chat-btn");
+				const aiBackdrop = document.getElementById("ai-backdrop");
+				const aiPanel = document.getElementById("ai-panel");
+				const aiClearBtn = document.getElementById("ai-clear-btn");
+				const aiCloseBtn = document.getElementById("ai-close-btn");
+				const aiMessagesEl = document.getElementById("ai-messages");
+				const aiEmptyState = document.getElementById("ai-empty-state");
+				const aiForm = document.getElementById("ai-form");
+				const aiInput = document.getElementById("ai-input");
+				const aiSendBtn = document.getElementById("ai-send-btn");
+
+				const bookmarkStarBtn = document.getElementById("bookmark-star-btn");
+				const bookmarksBar = document.getElementById("bookmarks-bar");
+				const bookmarksList = document.getElementById("bookmarks-list");
+				const bookmarksBarToggle = document.getElementById("bookmarks-bar-toggle");
+
+				const gamesDrawerBtn = document.getElementById("games-drawer-btn");
+				const gamesDrawer = document.getElementById("games-drawer");
+				const gamesGrid = document.getElementById("games-grid");
+
+				const customQuickLinksEl = document.getElementById("custom-quick-links");
+				const addQuickLinkBtn = document.getElementById("add-quick-link-btn");
+				const quickLinkModalBackdrop = document.getElementById("quick-link-modal-backdrop");
+				const quickLinkForm = document.getElementById("quick-link-form");
+				const quickLinkNameInput = document.getElementById("quick-link-name-input");
+				const quickLinkUrlInput = document.getElementById("quick-link-url-input");
+				const quickLinkCancelBtn = document.getElementById("quick-link-cancel-btn");
+
+				const hudTimeEl = document.getElementById("hud-time");
+				const hudDateEl = document.getElementById("hud-date");
+				const hudBatteryEl = document.getElementById("hud-battery");
+				const christmasLightsEl = document.getElementById("christmas-lights");
+
 				// Persisted state
 				let currentThemeId = localStorage.getItem(STORAGE_KEYS.theme) || "black";
+				let currentSeasonalMode = localStorage.getItem(STORAGE_KEYS.seasonalTheme) || "auto";
 				let currentCustomColor = localStorage.getItem(STORAGE_KEYS.customColor) || "#60a5fa";
 				let currentFontId = localStorage.getItem(STORAGE_KEYS.font) || "dm-sans";
+				let currentBgImage = localStorage.getItem(STORAGE_KEYS.bgImage) || "";
+				let currentBgDim = clampBgDim(localStorage.getItem(STORAGE_KEYS.bgDim));
+				let pendingLocalImage = "";
+				let bookmarks = loadJsonArray(STORAGE_KEYS.bookmarks);
+				let bookmarksBarVisible = localStorage.getItem(STORAGE_KEYS.bookmarksBarVisible) !== "false";
+				let customQuickLinks = loadJsonArray(STORAGE_KEYS.customQuickLinks);
 				let currentCloakId = localStorage.getItem(STORAGE_KEYS.cloak) || "orbit";
 				let panicUrl = localStorage.getItem(STORAGE_KEYS.panicUrl) || "https://google.com";
 				let panicKey = localStorage.getItem(STORAGE_KEYS.panicKey) || "`";
 				let panicEnabled = localStorage.getItem(STORAGE_KEYS.panicEnabled) !== "false";
 				let recordingPanicKey = false;
 
-				function applyTheme(themeId, customHex) {
-					currentThemeId = themeId;
-					localStorage.setItem(STORAGE_KEYS.theme, themeId);
-
-					let palette;
-					if (themeId === "custom") {
-						currentCustomColor = customHex || currentCustomColor;
-						localStorage.setItem(STORAGE_KEYS.customColor, currentCustomColor);
-						palette = buildPaletteFromAccent(currentCustomColor);
-					} else {
-						const themeObj = THEMES.find((t) => t.id === themeId) || THEMES[2];
-						palette = buildPaletteFromAccent(themeObj.accent, themeObj.top, themeObj.bottom);
+				function loadJsonArray(key) {
+					try {
+						const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+						return Array.isArray(parsed) ? parsed : [];
+					} catch {
+						return [];
 					}
+				}
 
+				function normalizeExternalUrl(raw) {
+					const trimmed = (raw || "").trim();
+					if (!trimmed) return "";
+					if (/^(javascript|data|vbscript):/i.test(trimmed)) return "";
+					if (/^https?:\/\//i.test(trimmed)) return trimmed;
+					return `https://${trimmed}`;
+				}
+
+				function getDetectedSeasonId() {
+					const month = new Date().getMonth();
+					if (month === 9) return "halloween";
+					if (month === 10) return "thanksgiving";
+					if (month === 11) return "christmas";
+					return "default";
+				}
+
+				function resolveSeasonalId(mode) {
+					if (mode === "auto") return getDetectedSeasonId();
+					return SEASONAL_THEMES[mode] ? mode : "default";
+				}
+
+				function applyPaletteToDocument(palette) {
 					const root = document.documentElement.style;
 					root.setProperty("--bg-top", palette.top);
 					root.setProperty("--bg-bottom", palette.bottom);
@@ -832,7 +1763,117 @@
 						top: palette.top,
 						bottom: palette.bottom,
 						starRgb: palette.starRgb,
+						customPalette: palette.customPalette,
 					});
+				}
+
+				function applySeasonalTheme(mode, { persist = true } = {}) {
+					const validMode = mode === "auto" || SEASONAL_THEMES[mode] ? mode : "auto";
+					currentSeasonalMode = validMode;
+					if (persist) {
+						localStorage.setItem(STORAGE_KEYS.seasonalTheme, validMode);
+					}
+
+					const resolvedId = resolveSeasonalId(validMode);
+					document.body.dataset.season = resolvedId;
+					window.__orbitStarfield?.setSeason(resolvedId);
+
+					if (resolvedId === "default") {
+						applyTheme(currentThemeId, currentCustomColor, { skipSeasonSync: true });
+					} else {
+						applyPaletteToDocument(SEASONAL_THEMES[resolvedId].palette);
+					}
+
+					for (const card of seasonalGrid.querySelectorAll(".seasonal-card")) {
+						card.classList.toggle("active", card.dataset.seasonMode === validMode);
+					}
+
+					const activeName = SEASONAL_THEMES[resolvedId].name;
+					seasonalStatusNote.textContent =
+						validMode === "auto"
+							? `Auto (Seasonal) detected ${activeName} for this month.`
+							: `Manual override active: ${activeName}.`;
+				}
+
+				function renderSeasonalGrid() {
+					seasonalGrid.textContent = "";
+					const detectedId = getDetectedSeasonId();
+					const detectedTheme = SEASONAL_THEMES[detectedId];
+					const options = [
+						{
+							mode: "auto",
+							name: "Auto (Seasonal)",
+							subtitle: `Active: ${detectedTheme.name}`,
+							swatchTop: detectedTheme.swatchTop,
+							swatchBottom: detectedTheme.swatchBottom,
+							swatchAccent: detectedTheme.swatchAccent,
+						},
+						{ mode: "default", ...SEASONAL_THEMES.default },
+						{ mode: "halloween", ...SEASONAL_THEMES.halloween },
+						{ mode: "thanksgiving", ...SEASONAL_THEMES.thanksgiving },
+						{ mode: "christmas", ...SEASONAL_THEMES.christmas },
+					];
+
+					for (const opt of options) {
+						const card = document.createElement("button");
+						card.type = "button";
+						card.className = "theme-card seasonal-card";
+						card.dataset.seasonMode = opt.mode;
+
+						const preview = document.createElement("div");
+						preview.className = "theme-preview";
+						preview.style.background = `linear-gradient(180deg, ${opt.swatchTop}, ${opt.swatchBottom})`;
+
+						const dots = document.createElement("div");
+						dots.className = "theme-preview-dots";
+						const swatchDot = document.createElement("span");
+						swatchDot.className = "theme-swatch-dot";
+						swatchDot.style.background = opt.swatchAccent;
+						const swatchPill = document.createElement("span");
+						swatchPill.className = "theme-swatch-pill";
+						swatchPill.style.background = "rgba(255, 255, 255, 0.08)";
+						swatchPill.style.border = `1px solid ${opt.swatchAccent}`;
+						dots.append(swatchDot, swatchPill);
+
+						const sub = document.createElement("div");
+						sub.className = "seasonal-card-sub";
+						sub.textContent = opt.subtitle;
+
+						preview.append(dots, sub);
+
+						const footer = document.createElement("div");
+						footer.className = "theme-card-footer";
+						const label = document.createElement("span");
+						label.textContent = opt.name;
+						const check = document.createElement("span");
+						check.className = "card-check";
+						check.setAttribute("aria-hidden", "true");
+						check.textContent = "✓";
+						footer.append(label, check);
+
+						card.append(preview, footer);
+						card.addEventListener("click", () => applySeasonalTheme(opt.mode));
+						seasonalGrid.appendChild(card);
+					}
+				}
+
+				function applyTheme(themeId, customHex, { skipSeasonSync = false } = {}) {
+					currentThemeId = themeId;
+					localStorage.setItem(STORAGE_KEYS.theme, themeId);
+
+					let palette;
+					if (themeId === "custom") {
+						currentCustomColor = customHex || currentCustomColor;
+						localStorage.setItem(STORAGE_KEYS.customColor, currentCustomColor);
+						palette = buildPaletteFromAccent(currentCustomColor);
+					} else {
+						const themeObj = THEMES.find((t) => t.id === themeId) || THEMES[2];
+						palette = buildPaletteFromAccent(themeObj.accent, themeObj.top, themeObj.bottom);
+					}
+
+					if (skipSeasonSync || resolveSeasonalId(currentSeasonalMode) === "default") {
+						applyPaletteToDocument(palette);
+					}
 
 					for (const card of themeGrid.querySelectorAll(".theme-card")) {
 						card.classList.toggle("active", card.dataset.themeId === themeId);
@@ -870,6 +1911,86 @@
 					panicUrlInput.value = panicUrl;
 					panicKeyBtn.textContent = panicKey === " " ? "Space" : panicKey;
 					panicEnabledCheckbox.checked = panicEnabled;
+				}
+
+				function clampBgDim(raw) {
+					const num = Number(raw);
+					if (raw === null || raw === "" || Number.isNaN(num)) return 45;
+					return Math.min(90, Math.max(0, Math.round(num)));
+				}
+
+				function isValidBgSource(src) {
+					if (!src) return false;
+					if (/^data:image\/[a-z0-9.+-]+;base64,/i.test(src)) return true;
+					if (/^https?:\/\//i.test(src)) return true;
+					if (/^(\/|\.\/|\.\.\/)/.test(src)) return true;
+					return false;
+				}
+
+				function updateBgDimUI(dimPercent) {
+					const dim = clampBgDim(dimPercent);
+					currentBgDim = dim;
+					bgDimSlider.value = String(dim);
+					bgDimValue.textContent = `${dim}%`;
+					customBgDimEl.style.background = `rgba(5, 6, 10, ${(dim / 100).toFixed(2)})`;
+				}
+
+				function applyCustomBackground(imageSrc, dimPercent, { persist = true, statusMessage = "" } = {}) {
+					const normalizedDim = clampBgDim(dimPercent);
+					updateBgDimUI(normalizedDim);
+
+					if (!imageSrc) {
+						resetCustomBackground({ persist, statusMessage });
+						return;
+					}
+
+					if (!isValidBgSource(imageSrc)) {
+						bgStatusNote.textContent = "Please enter a valid http(s) image URL or upload an image file.";
+						return;
+					}
+
+					currentBgImage = imageSrc;
+					customBgImageEl.style.backgroundImage = `url(${JSON.stringify(imageSrc)})`;
+					customBgLayer.hidden = false;
+					if (starfieldCanvas) {
+						starfieldCanvas.hidden = true;
+					}
+					window.__orbitStarfield?.setPaused(true);
+
+					if (!imageSrc.startsWith("data:")) {
+						bgUrlInput.value = imageSrc;
+					}
+
+					if (persist) {
+						try {
+							localStorage.setItem(STORAGE_KEYS.bgImage, imageSrc);
+							localStorage.setItem(STORAGE_KEYS.bgDim, String(normalizedDim));
+						} catch {
+							bgStatusNote.textContent = "Wallpaper applied for this session, but it is too large for browser storage.";
+							return;
+						}
+					}
+
+					if (statusMessage) {
+						bgStatusNote.textContent = statusMessage;
+					}
+				}
+
+				function resetCustomBackground({ persist = true, statusMessage = "Space Starfield restored." } = {}) {
+					currentBgImage = "";
+					pendingLocalImage = "";
+					customBgLayer.hidden = true;
+					customBgImageEl.style.backgroundImage = "";
+					if (starfieldCanvas) {
+						starfieldCanvas.hidden = false;
+					}
+					window.__orbitStarfield?.setPaused(false);
+					bgUrlInput.value = "";
+					bgFileInput.value = "";
+					if (persist) {
+						localStorage.removeItem(STORAGE_KEYS.bgImage);
+					}
+					bgStatusNote.textContent = statusMessage;
 				}
 
 				function renderThemeGrid() {
@@ -1102,6 +2223,7 @@
 						navBackBtn.disabled = activeTab.historyIndex <= 0;
 						navForwardBtn.disabled = activeTab.historyIndex >= activeTab.history.length - 1;
 					}
+					syncBookmarkStar();
 					syncDocumentTitle();
 				}
 
@@ -1378,8 +2500,23 @@
 						return;
 					}
 
+					if (e.key === "Escape" && !quickLinkModalBackdrop.hidden) {
+						setQuickLinkModalOpen(false);
+						return;
+					}
+
 					if (e.key === "Escape" && !settingsOverlay.hidden) {
 						setSettingsOpen(false);
+						return;
+					}
+
+					if (e.key === "Escape" && gamesDrawerOpen) {
+						setGamesDrawerOpen(false);
+						return;
+					}
+
+					if (e.key === "Escape" && aiOpen) {
+						setAiOpen(false);
 						return;
 					}
 
@@ -1400,21 +2537,640 @@
 					}
 				});
 
+				// Custom Background controls
+				bgUploadBtn.addEventListener("click", () => {
+					bgFileInput.click();
+				});
+
+				bgFileInput.addEventListener("change", (e) => {
+					const file = e.target.files?.[0];
+					if (!file) return;
+					if (!file.type.startsWith("image/")) {
+						bgStatusNote.textContent = "Please choose an image file.";
+						return;
+					}
+					const reader = new FileReader();
+					reader.onload = () => {
+						const dataUrl = typeof reader.result === "string" ? reader.result : "";
+						if (!dataUrl) {
+							bgStatusNote.textContent = "Could not read that image file.";
+							return;
+						}
+						pendingLocalImage = dataUrl;
+						bgUrlInput.value = "";
+						applyCustomBackground(dataUrl, bgDimSlider.value, {
+							persist: true,
+							statusMessage: `Applied local image "${file.name}".`,
+						});
+					};
+					reader.onerror = () => {
+						bgStatusNote.textContent = "Failed to read the selected image file.";
+					};
+					reader.readAsDataURL(file);
+				});
+
+				bgDimSlider.addEventListener("input", () => {
+					updateBgDimUI(bgDimSlider.value);
+					try {
+						localStorage.setItem(STORAGE_KEYS.bgDim, String(currentBgDim));
+					} catch {
+						// Ignore storage errors while sliding
+					}
+				});
+
+				bgApplyBtn.addEventListener("click", () => {
+					const rawUrl = bgUrlInput.value.trim();
+					if (rawUrl) {
+						const normalizedUrl =
+							!/^[a-z]+:/i.test(rawUrl) && !rawUrl.startsWith("/") && !rawUrl.startsWith("./")
+								? `https://${rawUrl}`
+								: rawUrl;
+						pendingLocalImage = "";
+						applyCustomBackground(normalizedUrl, bgDimSlider.value, {
+							persist: true,
+							statusMessage: "Custom background applied and saved.",
+						});
+						return;
+					}
+
+					const localOrCurrent = pendingLocalImage || currentBgImage;
+					if (localOrCurrent) {
+						applyCustomBackground(localOrCurrent, bgDimSlider.value, {
+							persist: true,
+							statusMessage: "Custom background updated and saved.",
+						});
+						return;
+					}
+
+					bgStatusNote.textContent = "Enter an image URL or upload a local image first.";
+				});
+
+				bgResetBtn.addEventListener("click", () => {
+					resetCustomBackground({ persist: true, statusMessage: "Space Starfield restored." });
+				});
+
+				// Orbit AI side panel & Pollinations chat
+				let aiOpen = false;
+				let aiHistory = [];
+				let aiPending = false;
+				let aiAbortController = null;
+
+				function setAiOpen(open) {
+					aiOpen = Boolean(open);
+					aiPanel.classList.toggle("open", aiOpen);
+					aiPanel.setAttribute("aria-hidden", String(!aiOpen));
+					aiBackdrop.hidden = !aiOpen;
+					aiChatBtn.setAttribute("aria-expanded", String(aiOpen));
+					aiChatBtn.classList.toggle("active", aiOpen);
+					if (aiOpen) {
+						setTimeout(() => aiInput.focus(), 60);
+					}
+				}
+
+				function autoResizeAiInput() {
+					aiInput.style.height = "auto";
+					aiInput.style.height = `${Math.min(aiInput.scrollHeight, 112)}px`;
+				}
+
+				function appendAiMessage(role, text, isError = false) {
+					aiEmptyState.hidden = true;
+					const row = document.createElement("div");
+					row.className = `ai-msg ai-msg-${role}${isError ? " ai-msg-error" : ""}`;
+					const bubble = document.createElement("div");
+					bubble.className = "ai-msg-bubble";
+					bubble.textContent = text;
+					row.appendChild(bubble);
+					aiMessagesEl.appendChild(row);
+					aiMessagesEl.scrollTop = aiMessagesEl.scrollHeight;
+					return row;
+				}
+
+				function appendTypingIndicator() {
+					aiEmptyState.hidden = true;
+					const row = document.createElement("div");
+					row.className = "ai-msg ai-msg-assistant ai-msg-typing";
+					const bubble = document.createElement("div");
+					bubble.className = "ai-msg-bubble";
+					for (let i = 0; i < 3; i++) {
+						bubble.appendChild(document.createElement("span"));
+					}
+					row.appendChild(bubble);
+					aiMessagesEl.appendChild(row);
+					aiMessagesEl.scrollTop = aiMessagesEl.scrollHeight;
+					return row;
+				}
+
+				function extractPollinationsText(raw) {
+					const trimmed = (raw || "").trim();
+					if (!trimmed) return "I didn't receive a response. Please try again.";
+					if (trimmed.startsWith("{")) {
+						try {
+							const parsed = JSON.parse(trimmed);
+							const content =
+								parsed?.choices?.[0]?.message?.content ||
+								parsed?.message?.content ||
+								parsed?.content ||
+								parsed?.text;
+							if (typeof content === "string" && content.trim()) {
+								return content.trim();
+							}
+						} catch {
+							// Keep raw text when response is plain text
+						}
+					}
+					return trimmed;
+				}
+
+				async function fetchPollinationsReply(history, signal) {
+					const messages = [
+						{
+							role: "system",
+							content: "You are Orbit AI, a helpful, concise assistant built into the Orbit web browser. Reply clearly and concisely.",
+						},
+						...history.slice(-12),
+					];
+
+					try {
+						const res = await fetch("https://text.pollinations.ai/", {
+							method: "POST",
+							headers: { "Content-Type": "application/json" },
+							body: JSON.stringify({ messages, model: "openai" }),
+							signal,
+						});
+						if (!res.ok) {
+							throw new Error(`HTTP ${res.status}`);
+						}
+						return extractPollinationsText(await res.text());
+					} catch (err) {
+						if (err && err.name === "AbortError") throw err;
+						const lastUser = history[history.length - 1]?.content || "";
+						const fallbackUrl = `https://text.pollinations.ai/${encodeURIComponent(lastUser)}?model=openai`;
+						const res = await fetch(fallbackUrl, { signal });
+						if (!res.ok) {
+							throw new Error(`HTTP ${res.status}`);
+						}
+						return extractPollinationsText(await res.text());
+					}
+				}
+
+				async function sendAiPrompt(promptText) {
+					const text = (promptText || "").trim();
+					if (!text || aiPending) return;
+
+					aiPending = true;
+					aiSendBtn.disabled = true;
+					aiInput.value = "";
+					autoResizeAiInput();
+
+					appendAiMessage("user", text);
+					aiHistory.push({ role: "user", content: text });
+
+					const typingEl = appendTypingIndicator();
+					aiAbortController = new AbortController();
+
+					try {
+						const reply = await fetchPollinationsReply(aiHistory, aiAbortController.signal);
+						typingEl.remove();
+						aiHistory.push({ role: "assistant", content: reply });
+						appendAiMessage("assistant", reply);
+					} catch (err) {
+						typingEl.remove();
+						if (err && err.name === "AbortError") {
+							return;
+						}
+						appendAiMessage(
+							"assistant",
+							"Sorry, I couldn't reach Pollinations AI right now. Please try again in a moment.",
+							true
+						);
+					} finally {
+						aiPending = false;
+						aiAbortController = null;
+						aiSendBtn.disabled = false;
+					}
+				}
+
+				function clearAiChat() {
+					if (aiAbortController) {
+						aiAbortController.abort();
+						aiAbortController = null;
+					}
+					aiPending = false;
+					aiSendBtn.disabled = false;
+					aiHistory = [];
+					for (const msg of aiMessagesEl.querySelectorAll(".ai-msg")) {
+						msg.remove();
+					}
+					aiEmptyState.hidden = false;
+					aiInput.value = "";
+					autoResizeAiInput();
+					aiInput.focus();
+				}
+
+				aiChatBtn.addEventListener("click", () => setAiOpen(!aiOpen));
+				aiCloseBtn.addEventListener("click", () => setAiOpen(false));
+				aiBackdrop.addEventListener("click", () => setAiOpen(false));
+				aiClearBtn.addEventListener("click", clearAiChat);
+
+				aiInput.addEventListener("input", autoResizeAiInput);
+				aiInput.addEventListener("keydown", (e) => {
+					if (e.key === "Enter" && !e.shiftKey) {
+						e.preventDefault();
+						aiForm.requestSubmit();
+					}
+				});
+
+				aiForm.addEventListener("submit", (e) => {
+					e.preventDefault();
+					sendAiPrompt(aiInput.value);
+				});
+
+				for (const chip of aiEmptyState.querySelectorAll(".ai-chip[data-chip]")) {
+					chip.addEventListener("click", () => {
+						const label = chip.dataset.chip || "";
+						if (label === "Summarize a page") {
+							const activeTab = getActiveTab();
+							if (activeTab && activeTab.url) {
+								sendAiPrompt(`Summarize this page: ${activeTab.url}`);
+							} else {
+								sendAiPrompt("Summarize a page — ask me for the URL or text I want summarized.");
+							}
+							return;
+						}
+						sendAiPrompt(label);
+					});
+				}
+
+				// Bookmarks Star & Bar
+				function saveBookmarks() {
+					localStorage.setItem(STORAGE_KEYS.bookmarks, JSON.stringify(bookmarks));
+				}
+
+				function isUrlBookmarked(url) {
+					if (!url) return false;
+					return bookmarks.some((b) => b.url === url);
+				}
+
+				function syncBookmarkStar() {
+					const activeTab = getActiveTab();
+					const currentUrl = activeTab?.url || "";
+					const saved = isUrlBookmarked(currentUrl);
+					bookmarkStarBtn.disabled = !currentUrl;
+					bookmarkStarBtn.classList.toggle("saved", saved);
+					bookmarkStarBtn.setAttribute("aria-pressed", String(saved));
+					bookmarkStarBtn.title = !currentUrl
+						? "Navigate to a page to bookmark"
+						: saved
+							? "Remove bookmark"
+							: "Bookmark this page";
+				}
+
+				function applyBookmarksBarVisibility(visible) {
+					bookmarksBarVisible = Boolean(visible);
+					localStorage.setItem(STORAGE_KEYS.bookmarksBarVisible, String(bookmarksBarVisible));
+					bookmarksBar.hidden = !bookmarksBarVisible;
+					bookmarksBarToggle.checked = bookmarksBarVisible;
+				}
+
+				function renderBookmarksBar() {
+					bookmarksList.textContent = "";
+					if (bookmarks.length === 0) {
+						const hint = document.createElement("span");
+						hint.className = "bookmarks-empty-hint";
+						hint.textContent = "Click ★ in the address bar to save bookmarks";
+						bookmarksList.appendChild(hint);
+						syncBookmarkStar();
+						return;
+					}
+
+					for (const bm of bookmarks) {
+						const item = document.createElement("div");
+						item.className = "bookmark-item";
+
+						const btn = document.createElement("button");
+						btn.type = "button";
+						btn.className = "bookmark-pill";
+						btn.title = bm.url;
+
+						const dot = document.createElement("span");
+						dot.className = "bookmark-dot";
+						dot.setAttribute("aria-hidden", "true");
+
+						const label = document.createElement("span");
+						label.className = "bookmark-label";
+						label.textContent = bm.title || getTitleFromUrl(bm.url);
+
+						btn.append(dot, label);
+						btn.addEventListener("click", async () => {
+							const tab = getActiveTab() || createTab(true);
+							await loadUrlInTab(tab, bm.url, true);
+						});
+
+						const removeBtn = document.createElement("button");
+						removeBtn.type = "button";
+						removeBtn.className = "bookmark-remove";
+						removeBtn.title = `Remove ${bm.title || bm.url}`;
+						removeBtn.setAttribute("aria-label", `Remove ${bm.title || bm.url}`);
+						removeBtn.textContent = "×";
+						removeBtn.addEventListener("click", (e) => {
+							e.stopPropagation();
+							bookmarks = bookmarks.filter((entry) => entry.url !== bm.url);
+							saveBookmarks();
+							renderBookmarksBar();
+						});
+
+						item.append(btn, removeBtn);
+						bookmarksList.appendChild(item);
+					}
+					syncBookmarkStar();
+				}
+
+				bookmarkStarBtn.addEventListener("click", () => {
+					const activeTab = getActiveTab();
+					const currentUrl = activeTab?.url || "";
+					if (!currentUrl) return;
+
+					if (isUrlBookmarked(currentUrl)) {
+						bookmarks = bookmarks.filter((b) => b.url !== currentUrl);
+					} else {
+						bookmarks.push({
+							title: activeTab.title || getTitleFromUrl(currentUrl),
+							url: currentUrl,
+						});
+					}
+					saveBookmarks();
+					renderBookmarksBar();
+				});
+
+				bookmarksBarToggle.addEventListener("change", () => {
+					applyBookmarksBarVisibility(bookmarksBarToggle.checked);
+				});
+
+				// Games & Apps Drawer
+				let gamesDrawerOpen = false;
+
+				function setGamesDrawerOpen(open) {
+					gamesDrawerOpen = Boolean(open);
+					gamesDrawer.hidden = !gamesDrawerOpen;
+					gamesDrawerBtn.setAttribute("aria-expanded", String(gamesDrawerOpen));
+					gamesDrawerBtn.classList.toggle("active", gamesDrawerOpen);
+				}
+
+				function renderGamesGrid() {
+					gamesGrid.textContent = "";
+					for (const item of GAMES_AND_APPS) {
+						const card = document.createElement("button");
+						card.type = "button";
+						card.className = "game-card";
+						card.title = `Open ${item.name}`;
+
+						const badge = document.createElement("span");
+						badge.className = "game-badge";
+						badge.style.setProperty("--game-accent", item.accent);
+						badge.textContent = item.badge;
+
+						const meta = document.createElement("span");
+						meta.className = "game-meta";
+						const name = document.createElement("strong");
+						name.textContent = item.name;
+						const sub = document.createElement("span");
+						sub.textContent = item.subtitle;
+						meta.append(name, sub);
+
+						card.append(badge, meta);
+						card.addEventListener("click", async () => {
+							setGamesDrawerOpen(false);
+							const tab = getActiveTab() || createTab(true);
+							await loadUrlInTab(tab, item.url, true);
+						});
+						gamesGrid.appendChild(card);
+					}
+				}
+
+				gamesDrawerBtn.addEventListener("click", (e) => {
+					e.stopPropagation();
+					if (aiOpen) setAiOpen(false);
+					setGamesDrawerOpen(!gamesDrawerOpen);
+				});
+
+				document.addEventListener("click", (e) => {
+					if (!gamesDrawerOpen) return;
+					const target = e.target;
+					if (
+						target instanceof Node &&
+						!gamesDrawer.contains(target) &&
+						!gamesDrawerBtn.contains(target)
+					) {
+						setGamesDrawerOpen(false);
+					}
+				});
+
+				// Custom Quick-Link Pills
+				function saveCustomQuickLinks() {
+					localStorage.setItem(STORAGE_KEYS.customQuickLinks, JSON.stringify(customQuickLinks));
+				}
+
+				function removeCustomQuickLink(id) {
+					customQuickLinks = customQuickLinks.filter((item) => item.id !== id);
+					saveCustomQuickLinks();
+					renderCustomQuickLinks();
+				}
+
+				function renderCustomQuickLinks() {
+					customQuickLinksEl.textContent = "";
+					for (const item of customQuickLinks) {
+						const pill = document.createElement("button");
+						pill.type = "button";
+						pill.className = "quick-pill quick-pill-custom";
+						pill.title = `${item.url} (right-click or click × to remove)`;
+
+						const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+						icon.setAttribute("viewBox", "0 0 24 24");
+						icon.setAttribute("aria-hidden", "true");
+						const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+						circle.setAttribute("cx", "12");
+						circle.setAttribute("cy", "12");
+						circle.setAttribute("r", "9");
+						circle.setAttribute("fill", "none");
+						circle.setAttribute("stroke", "currentColor");
+						circle.setAttribute("stroke-width", "1.7");
+						const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+						path.setAttribute("d", "M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18");
+						path.setAttribute("fill", "none");
+						path.setAttribute("stroke", "currentColor");
+						path.setAttribute("stroke-width", "1.4");
+						icon.append(circle, path);
+
+						const label = document.createElement("span");
+						label.textContent = item.name;
+
+						const remove = document.createElement("span");
+						remove.className = "quick-pill-remove";
+						remove.setAttribute("role", "button");
+						remove.setAttribute("tabindex", "0");
+						remove.setAttribute("aria-label", `Remove ${item.name}`);
+						remove.title = "Remove shortcut";
+						remove.textContent = "×";
+						remove.addEventListener("click", (e) => {
+							e.stopPropagation();
+							removeCustomQuickLink(item.id);
+						});
+						remove.addEventListener("keydown", (e) => {
+							if (e.key === "Enter" || e.key === " ") {
+								e.preventDefault();
+								e.stopPropagation();
+								removeCustomQuickLink(item.id);
+							}
+						});
+
+						pill.append(icon, label, remove);
+						pill.addEventListener("click", () => {
+							address.value = item.url;
+							form.requestSubmit();
+						});
+						pill.addEventListener("contextmenu", (e) => {
+							e.preventDefault();
+							removeCustomQuickLink(item.id);
+						});
+						customQuickLinksEl.appendChild(pill);
+					}
+				}
+
+				function setQuickLinkModalOpen(open) {
+					quickLinkModalBackdrop.hidden = !open;
+					if (open) {
+						quickLinkNameInput.value = "";
+						quickLinkUrlInput.value = "";
+						setTimeout(() => quickLinkNameInput.focus(), 30);
+					}
+				}
+
+				addQuickLinkBtn.addEventListener("click", () => setQuickLinkModalOpen(true));
+				quickLinkCancelBtn.addEventListener("click", () => setQuickLinkModalOpen(false));
+				quickLinkModalBackdrop.addEventListener("click", (e) => {
+					if (e.target === quickLinkModalBackdrop) {
+						setQuickLinkModalOpen(false);
+					}
+				});
+
+				quickLinkForm.addEventListener("submit", (e) => {
+					e.preventDefault();
+					const name = quickLinkNameInput.value.trim();
+					const url = normalizeExternalUrl(quickLinkUrlInput.value);
+					if (!name || !url) return;
+					customQuickLinks.push({
+						id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+						name,
+						url,
+					});
+					saveCustomQuickLinks();
+					renderCustomQuickLinks();
+					setQuickLinkModalOpen(false);
+				});
+
+				// Minimal Space HUD Pill (Clock, Date, Battery)
+				function updateSpaceHudClock() {
+					const now = new Date();
+					hudTimeEl.textContent = now.toLocaleTimeString([], {
+						hour: "numeric",
+						minute: "2-digit",
+					});
+					hudDateEl.textContent = now.toLocaleDateString([], {
+						weekday: "short",
+						month: "short",
+						day: "numeric",
+					});
+				}
+
+				async function initSpaceHudBattery() {
+					if (typeof navigator.getBattery !== "function") {
+						hudBatteryEl.textContent = "Battery N/A";
+						return;
+					}
+					try {
+						const battery = await navigator.getBattery();
+						const syncBattery = () => {
+							const pct = Math.round((battery.level ?? 0) * 100);
+							hudBatteryEl.textContent = battery.charging ? `${pct}% ⚡` : `${pct}%`;
+						};
+						syncBattery();
+						battery.addEventListener("levelchange", syncBattery);
+						battery.addEventListener("chargingchange", syncBattery);
+					} catch {
+						hudBatteryEl.textContent = "Battery N/A";
+					}
+				}
+
 				// Clear data
 				clearDataBtn.addEventListener("click", () => {
 					localStorage.clear();
 					location.reload();
 				});
 
+				function renderChristmasLights() {
+					if (!christmasLightsEl) return;
+					const count = Math.max(12, Math.ceil(window.innerWidth / 44) + 1);
+					if (christmasLightsEl.childElementCount === count) return;
+					christmasLightsEl.textContent = "";
+					const colors = ["red", "gold", "green", "blue"];
+					for (let i = 0; i < count; i++) {
+						const unit = document.createElement("span");
+						unit.className = `xmas-unit xmas-${colors[i % colors.length]}`;
+						unit.style.setProperty("--xmas-delay", `${((i % 4) * 0.45).toFixed(2)}s`);
+
+						const wire = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+						wire.setAttribute("class", "xmas-wire");
+						wire.setAttribute("viewBox", "0 0 44 12");
+						wire.setAttribute("preserveAspectRatio", "none");
+						const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+						path.setAttribute("d", "M 0 1 Q 22 11 44 1");
+						path.setAttribute("fill", "none");
+						path.setAttribute("stroke", "rgba(51, 65, 85, 0.85)");
+						path.setAttribute("stroke-width", "1.6");
+						wire.appendChild(path);
+
+						const socket = document.createElement("span");
+						socket.className = "xmas-socket";
+
+						const bulb = document.createElement("span");
+						bulb.className = "xmas-bulb";
+
+						unit.append(wire, socket, bulb);
+						christmasLightsEl.appendChild(unit);
+					}
+				}
+
+				window.addEventListener("resize", renderChristmasLights);
+
 				// Initialize UI & persisted settings
+				renderChristmasLights();
+				renderSeasonalGrid();
 				renderThemeGrid();
 				renderTypographyGrid();
 				renderCloakGrid();
-				applyTheme(currentThemeId, currentCustomColor);
+				renderGamesGrid();
+				renderCustomQuickLinks();
+				renderBookmarksBar();
+				applyBookmarksBarVisibility(bookmarksBarVisible);
+				applyTheme(currentThemeId, currentCustomColor, { skipSeasonSync: true });
+				applySeasonalTheme(currentSeasonalMode, { persist: false });
 				applyFont(currentFontId);
+				if (currentBgImage) {
+					applyCustomBackground(currentBgImage, currentBgDim, {
+						persist: false,
+						statusMessage: currentBgImage.startsWith("data:")
+							? "Saved local wallpaper active."
+							: "Saved custom background active.",
+					});
+				} else {
+					updateBgDimUI(currentBgDim);
+				}
 				syncPanicUI();
 				createTab(true);
 				applyCloak(currentCloakId);
+				updateSpaceHudClock();
+				setInterval(updateSpaceHudClock, 1000);
+				initSpaceHudBattery();
 			})();
 		</script>
 	</body>
